@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { SHOPPING_LISTS_API, apiFetch, errorMessage } from "./api";
+import ShoppingListEditor from "./ShoppingListEditor";
 
 const loginMessage = "Za ustvarjanje nakupovalnega seznama se moraš prijaviti.";
 const dateFormat = new Intl.DateTimeFormat("sl-SI", { dateStyle: "long", timeZone: "UTC" });
@@ -14,6 +15,8 @@ export default function ShoppingLists({ user, authLoading, onSessionExpired }) {
   const [showForm, setShowForm] = useState(false);
   const [saving, setSaving] = useState(false);
   const [status, setStatus] = useState(null);
+  const [editingId, setEditingId] = useState(null);
+  const [openingId, setOpeningId] = useState(null);
   const nextItemKey = useRef(1);
 
   useEffect(() => {
@@ -52,6 +55,30 @@ export default function ShoppingLists({ user, authLoading, onSessionExpired }) {
     setForm(emptyForm());
     setStatus(null);
     setShowForm(true);
+  }
+
+  function replaceList(updated) {
+    setLists((current) => current.map((list) => list.id === updated.id ? updated : list));
+  }
+
+  async function startEdit(id) {
+    setOpeningId(id);
+    setStatus(null);
+    const fallback = "Nakupovalnega seznama ni bilo mogoče naložiti.";
+    try {
+      const response = await apiFetch(`${SHOPPING_LISTS_API}/${id}`);
+      if (response.status === 401) {
+        onSessionExpired();
+        return;
+      }
+      if (!response.ok) throw new Error(await errorMessage(response, fallback));
+      replaceList(await response.json());
+      setEditingId(id);
+    } catch (error) {
+      setStatus({ text: error instanceof TypeError ? fallback : error.message, error: true });
+    } finally {
+      setOpeningId(null);
+    }
   }
 
   function updateItem(key, field, value) {
@@ -129,7 +156,7 @@ export default function ShoppingLists({ user, authLoading, onSessionExpired }) {
             className="btn-primary"
             type="button"
             onClick={startCreate}
-            disabled={authLoading || (Boolean(user) && loadState !== "ready")}
+            disabled={authLoading || editingId !== null || openingId !== null || (Boolean(user) && loadState !== "ready")}
           >
             + Ustvari seznam
           </button>
@@ -185,6 +212,7 @@ export default function ShoppingLists({ user, authLoading, onSessionExpired }) {
       {status && (
         <p className={`status${status.error ? " error" : ""}`} role="status">{status.text}</p>
       )}
+      {!user && !authLoading && <p className="comment-hint">Za urejanje nakupovalnega seznama se moraš prijaviti.</p>}
       {user && loadState === "loading" && <p role="status">Nalagam sezname …</p>}
       {user && loadState === "error" && (
         <p className="status error" role="status">
@@ -203,12 +231,19 @@ export default function ShoppingLists({ user, authLoading, onSessionExpired }) {
             <li className="recipe" key={list.id}>
               <h3>{list.name}</h3>
               <time dateTime={list.shoppingDate}>{dateFormat.format(new Date(list.shoppingDate))}</time>
-              {list.items.length > 0 && (
+              {editingId !== list.id && list.items.length > 0 && (
                 <ul className="shopping-saved-items">
                   {list.items.map((item) => (
                     <li key={item.id}><span>{item.name}</span><span>{item.quantity}</span></li>
                   ))}
                 </ul>
+              )}
+              {editingId === list.id ? (
+                <ShoppingListEditor list={list} onChange={replaceList} onClose={() => setEditingId(null)}
+                  onSessionExpired={onSessionExpired} />
+              ) : (
+                <button className="btn-text" type="button" disabled={showForm || editingId !== null || openingId !== null}
+                  onClick={() => startEdit(list.id)}>{openingId === list.id ? "Nalagam …" : "Uredi seznam"}</button>
               )}
             </li>
           ))}

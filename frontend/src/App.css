@@ -126,6 +126,9 @@ button:focus-visible { outline: 2px solid var(--basil); outline-offset: 2px; }
 .shopping-item button { align-self: center; }
 .shopping-saved-items { padding: 0; margin: 8px 0 0; list-style: none; }
 .shopping-saved-items li { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 12px; overflow-wrap: anywhere; }
+.shopping-editor-items { padding: 0; list-style: none; }
+.shopping-editor-items li { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; overflow-wrap: anywhere; }
+.shopping-editor-actions { display: flex; gap: 12px; }
 @media (max-width: 520px) {
   .shopping-fields { grid-template-columns: 1fr; }
   .shopping-item { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 4px 12px; margin-bottom: 12px; }
