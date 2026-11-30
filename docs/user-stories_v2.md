@@ -119,7 +119,7 @@ Preverjeni scenariji:
 **Odgovorni član:** Branka Jelača  
 **Prioriteta:** Visoka  
 **Ocena zahtevnosti:** 5 SP  
-**GitHub Issue:** TODO – vstavi povezavo do issueja za US-4.
+**GitHub Issue:** https://github.com/todatataa/moja-kuharica/issues/15 
 
 ### Uporabniška zgodba
 
