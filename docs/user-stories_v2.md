@@ -19,7 +19,7 @@ Za ustvarjanje in urejanje nakupovalnih seznamov ter ogled lastnih receptov prek
 
 ## Splošno za vse zgodbe
 
-**Odvisnost med zgodbami.** US-6 uporablja nakupovalni seznam, ustvarjen v US-5. US-4 uporablja obstoječo prijavo in podatke o avtorjih receptov.
+**Odvisnost med zgodbami.** US-6 uporablja nakupovalne sezname, ustvarjene v US-5, in obstoječo prijavno sejo. US-4 uporablja obstoječo prijavo in podatke o avtorjih receptov.
 
 
 ## US-4: Ogled svojih receptov
@@ -158,3 +158,71 @@ Kot **prijavljen uporabnik** želim **ustvariti nakupovalni seznam z naslovom, d
 | US-5.2 Obličje: ustvarjanje nakupovalnega seznama | Gumb »Ustvari seznam«, obrazec za vnos naslova, datuma, sestavin in količin, prikaz novega seznama med mojimi nakupovalnimi seznami, sporočilo ob neveljavnem vnosu in poziv k prijavi za neprijavljenega uporabnika. | Branka Jelača |
 
 ---
+
+## US-6: Urejanje nakupovalnega seznama
+
+**Odgovorni član:** Ivan Todić\
+**Prioriteta:** Visoka\
+**Ocena zahtevnosti:** 5 SP\
+**GitHub Issue:** [US-6 – Urejanje nakupovalnega seznama](https://github.com/todatataa/moja-kuharica/issues/18)
+
+### Uporabniška zgodba
+
+Kot **prijavljen uporabnik** želim **urejati ime in izdelke na svojem nakupovalnem seznamu**, da **lahko seznam prilagodim svojim potrebam pred nakupom**.
+
+### Sprejemni kriteriji
+
+1. **Uspešno preimenovanje seznama**
+   - **Given:** sem prijavljen in imam ustvarjen svoj nakupovalni seznam,
+   - **When:** spremenim ime seznama v »Nakup za vikend« in shranim spremembe,
+   - **Then:** se novo ime shrani in prikaže med mojimi nakupovalnimi seznami.
+
+2. **Dodajanje izdelka**
+   - **Given:** sem prijavljen in urejam svoj nakupovalni seznam,
+   - **When:** dodam izdelek »Mleko« s količino »1 l«,
+   - **Then:** se izdelek shrani in prikaže na seznamu.
+
+3. **Spreminjanje in odstranjevanje izdelkov**
+   - **Given:** moj nakupovalni seznam vsebuje izdelka »Mleko« in »Kruh«,
+   - **When:** spremenim količino mleka na »2 l« in odstranim kruh,
+   - **Then:** se na seznamu prikaže mleko s posodobljeno količino, kruh pa ni več prikazan. Spremembe ostanejo shranjene tudi po ponovnem odprtju seznama.
+
+4. **Neveljavni podatki**
+   - **Given:** sem prijavljen in urejam svoj nakupovalni seznam,
+   - **When:** vnesem prazno ime seznama, ime iz samih presledkov, ime z več kot 100 znaki ali izdelek brez veljavnega imena,
+   - **Then:** se neveljavne spremembe ne shranijo in prikaže se ustrezno sporočilo o napaki.
+
+5. **Neprijavljen uporabnik**
+   - **Given:** nisem prijavljen,
+   - **When:** poskusim urejati nakupovalni seznam,
+   - **Then:** se spremembe ne shranijo, obličje prikaže poziv k prijavi, API pa vrne HTTP 401.
+
+6. **Urejanje seznama drugega uporabnika**
+   - **Given:** sem prijavljen, vendar nakupovalni seznam pripada drugemu uporabniku,
+   - **When:** poskusim spremeniti njegovo ime ali izdelke,
+   - **Then:** se spremembe ne shranijo in API vrne HTTP 403.
+
+### Podrobnosti načrtovane implementacije
+
+- Uporaba obstoječe entitete `ShoppingList` iz US-5 in nova entiteta `ShoppingListItem` z ID-jem, imenom izdelka, količino in povezavo z nakupovalnim seznamom.
+- `GET /api/shopping-lists/{id}` vrne podrobnosti lastnega seznama z izdelki.
+- `PUT /api/shopping-lists/{id}` posodobi ime lastnega seznama in vrne HTTP 200.
+- `POST /api/shopping-lists/{id}/items` doda izdelek in vrne HTTP 201.
+- `PUT /api/shopping-lists/{id}/items/{itemId}` posodobi izdelek in vrne HTTP 200.
+- `DELETE /api/shopping-lists/{id}/items/{itemId}` odstrani izdelek in vrne HTTP 204.
+- Zaledje preveri lastništvo seznama in pripadnost izdelka izbranemu seznamu ter veljavnost podatkov. Neveljavni podatki vrnejo HTTP 400, neobstoječi seznam ali izdelek pa HTTP 404.
+- Ime seznama in ime izdelka morata po odstranitvi robnih presledkov vsebovati od 1 do 100 znakov; količina je neobvezno besedilo z največ 50 znaki.
+- Obličje omogoča preimenovanje seznama ter dodajanje, spreminjanje in odstranjevanje izdelkov. Po uspešni zahtevi osveži prikaz in ob napaki prikaže ustrezno sporočilo.
+
+### Naloge (sub-issues)
+
+| Naloga | Opis | Odgovorni |
+|---|---|---|
+| US-6.1 Zaledje: urejanje nakupovalnega seznama | Razširitev obstoječe implementacije `ShoppingList`, entiteta `ShoppingListItem`, repozitorij, servis, REST-končne točke za urejanje seznama in izdelkov, validacija ter preverjanje lastništva. | Ivan Todić |
+| US-6.2 Obličje: urejanje nakupovalnega seznama | Obrazec za preimenovanje seznama, prikaz izdelkov, dodajanje, urejanje in odstranjevanje izdelkov, povezava z API-jem in prikaz napak. | Ivan Todić |
+
+### Načrt testiranja
+
+- Preimenovanje seznama ter dodajanje, spreminjanje in odstranjevanje izdelkov.
+- Preverjanje, da se spremembe ohranijo po ponovnem odprtju seznama.
+- Zavrnitev neveljavnih podatkov, neprijavljenega uporabnika in urejanja tujega seznama.
