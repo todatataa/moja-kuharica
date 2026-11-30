@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import "./App.css";
-import { API, FAVORITES_API, apiFetch } from "./api";
+import { API, FAVORITES_API, MY_RECIPES_API, apiFetch } from "./api";
 import { useAuth } from "./AuthContext";
 import AuthPanel from "./AuthPanel";
 import RecipeComments from "./RecipeComments";
@@ -30,6 +30,10 @@ export default function App() { //nova stanja
   const [recipes, setRecipes] = useState([]);
   const [favorites, setFavorites] = useState([]);
   const [showFavorites, setShowFavorites] = useState(false);
+  const [myRecipes, setMyRecipes] = useState([]);
+  const [showMyRecipes, setShowMyRecipes] = useState(false);
+  const [myRecipesLoading, setMyRecipesLoading] = useState(false);
+  const [myRecipesError, setMyRecipesError] = useState("");
   const [total, setTotal] = useState(0);
   const [totalPages, setTotalPages] = useState(0);
   const [page, setPage] = useState(0);
@@ -156,6 +160,70 @@ export default function App() { //nova stanja
       cancelled = true;
     };
   }, [user]);
+
+
+  // US-4.2: Nalaganje receptov trenutno prijavljenega uporabnika
+  useEffect(() => {
+    let cancelled = false;
+
+    // Neprijavljen uporabnik nima dostopa do svojih receptov
+    if (!user) {
+      setMyRecipes([]);
+      setShowMyRecipes(false);
+      setMyRecipesLoading(false);
+      setMyRecipesError("");
+      return;
+    }
+
+    // Recepte naložimo, ko uporabnik odpre razdelek Moji recepti
+    if (!showMyRecipes) return;
+
+    const loadMyRecipes = async () => {
+      setMyRecipesLoading(true);
+      setMyRecipesError("");
+
+      try {
+        const res = await apiFetch(MY_RECIPES_API);
+
+        if (cancelled) return;
+
+        if (res.status === 401) {
+          sessionExpired();
+          setMyRecipes([]);
+          setShowMyRecipes(false);
+          say("Seja je potekla. Prijavi se znova.", true);
+          return;
+        }
+
+        if (!res.ok) {
+          throw new Error("Napaka pri nalaganju receptov.");
+        }
+
+        const data = await res.json();
+
+        if (!cancelled) {
+          setMyRecipes(data);
+        }
+
+      } catch {
+        if (!cancelled) {
+          setMyRecipes([]);
+          setMyRecipesError("Tvojih receptov ni bilo mogoče naložiti.");
+        }
+      } finally {
+        if (!cancelled) {
+          setMyRecipesLoading(false);
+        }
+      }
+    };
+
+    loadMyRecipes();
+
+    return () => {
+      cancelled = true;
+    };
+  }, [user, showMyRecipes, refresh]);
+
 
 
 
@@ -294,8 +362,12 @@ export default function App() { //nova stanja
   const splitList = (text) => (text || "").split(",").map((s) => s.trim()).filter(Boolean);
 
 
-  // Izbira med vsemi recepti in priljubljenimi recepti
-  const visibleRecipes = showFavorites ? favorites : recipes;
+  // Izbira med vsemi recepti, priljubljenimi recepti in svojimi recepti
+  const visibleRecipes = showMyRecipes
+      ? myRecipes
+      : showFavorites
+          ? favorites
+          : recipes;
 
   return (
     <div className="page">
@@ -360,42 +432,78 @@ export default function App() { //nova stanja
 
         <section>
 
+
           <div className="row-actions">
             <button
                 type="button"
                 className="btn-text"
-                onClick={() => setShowFavorites(false)}
-                aria-pressed={!showFavorites}
+                onClick={() => {
+                  setShowFavorites(false);
+                  setShowMyRecipes(false);
+                }}
+                aria-pressed={!showFavorites && !showMyRecipes}
             >
               Vsi recepti
             </button>
 
             {user && (
-                <button
-                    type="button"
-                    className="btn-text"
-                    onClick={() => setShowFavorites(true)}
-                    aria-pressed={showFavorites}
-                >
-                  ♥ Moji priljubljeni
-                </button>
+                <>
+                  <button
+                      type="button"
+                      className="btn-text"
+                      onClick={() => {
+                        setShowFavorites(true);
+                        setShowMyRecipes(false);
+                      }}
+                      aria-pressed={showFavorites}
+                  >
+                    ♥ Moji priljubljeni
+                  </button>
+
+                  <button
+                      type="button"
+                      className="btn-text"
+                      onClick={() => {
+                        setShowMyRecipes(true);
+                        setShowFavorites(false);
+                      }}
+                      aria-pressed={showMyRecipes}
+                  >
+                    Moji recepti
+                  </button>
+                </>
             )}
           </div>
 
+
+
           <div className="list-head">
-            <h2>{showFavorites ? "Moji priljubljeni recepti" : "Vsi recepti"}</h2>
+            <h2>
+              {showMyRecipes
+                  ? "Moji recepti"
+                  : showFavorites
+                      ? "Moji priljubljeni recepti"
+                      : "Vsi recepti"}
+            </h2>
 
             <span className="count">
-  {showFavorites
-      ? `${favorites.length} priljubljenih receptov`
-      : search
-          ? `${total} zadetkov za »${search}«`
-          : `${total} receptov`}
- </span>
-
+    {showMyRecipes
+        ? myRecipesLoading
+            ? "Nalaganje..."
+            : myRecipesError
+                ? "Napaka pri nalaganju"
+                : `Objavljeni recepti: ${myRecipes.length}`
+        : showFavorites
+            ? `${favorites.length} priljubljenih receptov`
+            : search
+                ? `${total} zadetkov za »${search}«`
+                : `${total} receptov`}
+  </span>
           </div>
 
-          {!showFavorites && ( <div className="toolbar">
+
+          {!showFavorites && !showMyRecipes && (
+              <div className="toolbar">
             <input
               type="search"
               className="search"
@@ -420,15 +528,25 @@ export default function App() { //nova stanja
           </div> )}
 
 
-          {visibleRecipes.length === 0 ? (
+
+          {showMyRecipes && myRecipesLoading ? (
+              <p className="empty">Nalaganje receptov...</p>
+          ) : showMyRecipes && myRecipesError ? (
+              <p className="empty" role="alert">
+                {myRecipesError}
+              </p>
+          ) : visibleRecipes.length === 0 ? (
               <p className="empty">
-                {showFavorites
-                    ? "Še nimaš priljubljenih receptov."
-                    : search
-                        ? "Ni zadetkov. Poskusi z drugo besedo."
-                        : "Še ni receptov. Dodaj prvega v obrazcu."}
+                {showMyRecipes
+                    ? "Nimate še objavljenih receptov."
+                    : showFavorites
+                        ? "Še nimaš priljubljenih receptov."
+                        : search
+                            ? "Ni zadetkov. Poskusi z drugo besedo."
+                            : "Še ni receptov. Dodaj prvega v obrazcu."}
               </p>
           ) : (
+
 
               <ul className="recipes">
               {visibleRecipes.map((r) => (
