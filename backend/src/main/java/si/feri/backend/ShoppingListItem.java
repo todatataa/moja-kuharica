@@ -30,4 +30,9 @@ public class ShoppingListItem {
     public Long getId() { return id; }
     public String getName() { return name; }
     public String getQuantity() { return quantity; }
+
+    public void update(String name, String quantity) {
+        this.name = name;
+        this.quantity = quantity;
+    }
 }

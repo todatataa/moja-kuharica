@@ -35,12 +35,22 @@ public class ShoppingList {
         this.owner = owner;
     }
 
-    public void addItem(String name, String quantity) {
-        items.add(new ShoppingListItem(this, name, quantity));
+    public ShoppingListItem addItem(String name, String quantity) {
+        ShoppingListItem item = new ShoppingListItem(this, name, quantity);
+        items.add(item);
+        return item;
     }
+
+    public void update(String name, LocalDate shoppingDate) {
+        this.name = name;
+        if (shoppingDate != null) this.shoppingDate = shoppingDate;
+    }
+
+    public void removeItem(ShoppingListItem item) { items.remove(item); }
 
     public Long getId() { return id; }
     public String getName() { return name; }
     public LocalDate getShoppingDate() { return shoppingDate; }
+    public AppUser getOwner() { return owner; }
     public List<ShoppingListItem> getItems() { return items; }
 }

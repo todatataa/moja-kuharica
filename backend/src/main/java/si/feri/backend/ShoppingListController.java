@@ -15,10 +15,12 @@ import java.util.List;
 public class ShoppingListController {
     private final ShoppingListRepository lists;
     private final UserRepository users;
+    private final ShoppingListService service;
 
-    public ShoppingListController(ShoppingListRepository lists, UserRepository users) {
+    public ShoppingListController(ShoppingListRepository lists, UserRepository users, ShoppingListService service) {
         this.lists = lists;
         this.users = users;
+        this.service = service;
     }
 
     @Operation(summary = "Vrne nakupovalne sezname prijavljenega uporabnika")
@@ -53,6 +55,39 @@ public class ShoppingListController {
         return ShoppingListResponse.from(lists.save(list));
     }
 
+    @Operation(summary = "Vrne podrobnosti lastnega nakupovalnega seznama")
+    @GetMapping("/{id}")
+    public ShoppingListResponse get(@PathVariable Long id, Authentication auth) {
+        return service.get(id, auth);
+    }
+
+    @Operation(summary = "Posodobi ime in datum lastnega nakupovalnega seznama")
+    @PutMapping("/{id}")
+    public ShoppingListResponse update(@PathVariable Long id, @RequestBody UpdateRequest request, Authentication auth) {
+        return service.update(id, request.name(), request.shoppingDate(), auth);
+    }
+
+    @Operation(summary = "Doda sestavino na nakupovalni seznam")
+    @PostMapping("/{id}/items")
+    @ResponseStatus(HttpStatus.CREATED)
+    public ItemResponse addItem(@PathVariable Long id, @RequestBody ItemRequest request, Authentication auth) {
+        return service.addItem(id, request.name(), request.quantity(), auth);
+    }
+
+    @Operation(summary = "Posodobi sestavino na nakupovalnem seznamu")
+    @PutMapping("/{id}/items/{itemId}")
+    public ItemResponse updateItem(@PathVariable Long id, @PathVariable Long itemId,
+                                   @RequestBody ItemRequest request, Authentication auth) {
+        return service.updateItem(id, itemId, request.name(), request.quantity(), auth);
+    }
+
+    @Operation(summary = "Odstrani sestavino z nakupovalnega seznama")
+    @DeleteMapping("/{id}/items/{itemId}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void deleteItem(@PathVariable Long id, @PathVariable Long itemId, Authentication auth) {
+        service.deleteItem(id, itemId, auth);
+    }
+
     private AppUser currentUser(Authentication authentication) {
         return users.findByUsername(authentication.getName())
                 .orElseThrow(() -> new ResponseStatusException(
@@ -69,6 +104,7 @@ public class ShoppingListController {
     }
 
     public record CreateRequest(String name, LocalDate shoppingDate, List<ItemRequest> items) {}
+    public record UpdateRequest(String name, LocalDate shoppingDate) {}
     public record ItemRequest(String name, String quantity) {}
     public record ItemResponse(Long id, String name, String quantity) {}
 

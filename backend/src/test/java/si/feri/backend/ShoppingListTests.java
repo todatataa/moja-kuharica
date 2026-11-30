@@ -16,6 +16,8 @@ import java.util.UUID;
 
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
@@ -77,6 +79,81 @@ class ShoppingListTests {
         mvc.perform(get(LISTS).session(owner))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.length()").value(0));
+    }
+
+    @Test
+    void editsListAndItemsAndPersistsChanges() throws Exception {
+        MockHttpSession owner = login();
+        String id = createList(owner);
+        String url = LISTS + "/" + id;
+        mvc.perform(put(url).session(owner).contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"name\":\"  Nakup za vikend  \",\"shoppingDate\":\"2027-01-16\"}"))
+                .andExpect(status().isOk()).andExpect(jsonPath("$.name").value("Nakup za vikend"))
+                .andExpect(jsonPath("$.shoppingDate").value("2027-01-16"))
+                .andExpect(jsonPath("$.items.length()").value(2));
+        String item = new JsonMapper().readTree(mvc.perform(post(url + "/items").session(owner)
+                        .contentType(MediaType.APPLICATION_JSON).content("{\"name\":\" Kruh \",\"quantity\":\"1\"}"))
+                .andExpect(status().isCreated()).andExpect(jsonPath("$.id").isNumber())
+                .andReturn().getResponse().getContentAsString()).get("id").asText();
+        mvc.perform(put(url + "/items/" + item).session(owner).contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"name\":\"Polnozrnati kruh\",\"quantity\":\"2\"}"))
+                .andExpect(status().isOk()).andExpect(jsonPath("$.quantity").value("2"));
+        entityManager.flush();
+        entityManager.clear();
+        mvc.perform(get(url).session(owner)).andExpect(status().isOk())
+                .andExpect(jsonPath("$.name").value("Nakup za vikend"))
+                .andExpect(jsonPath("$.items[2].name").value("Polnozrnati kruh"))
+                .andExpect(jsonPath("$.items[2].quantity").value("2"));
+        mvc.perform(delete(url + "/items/" + item).session(owner)).andExpect(status().isNoContent());
+        entityManager.flush();
+        entityManager.clear();
+        mvc.perform(get(url).session(owner)).andExpect(status().isOk())
+                .andExpect(jsonPath("$.items.length()").value(2));
+    }
+
+    @Test
+    void rejectsInvalidEdits() throws Exception {
+        MockHttpSession owner = login();
+        String url = LISTS + "/" + createList(owner);
+        for (String name : new String[]{"", "   ", "x".repeat(101)}) {
+            String body = new JsonMapper().createObjectNode().put("name", name).put("quantity", "1").toString();
+            mvc.perform(put(url).session(owner).contentType(MediaType.APPLICATION_JSON).content(body))
+                    .andExpect(status().isBadRequest());
+            mvc.perform(post(url + "/items").session(owner).contentType(MediaType.APPLICATION_JSON).content(body))
+                    .andExpect(status().isBadRequest());
+        }
+        String invalidQuantity = new JsonMapper().createObjectNode().put("name", "Kruh")
+                .put("quantity", "x".repeat(51)).toString();
+        mvc.perform(post(url + "/items").session(owner).contentType(MediaType.APPLICATION_JSON).content(invalidQuantity))
+                .andExpect(status().isBadRequest());
+        mvc.perform(get(url).session(owner)).andExpect(status().isOk())
+                .andExpect(jsonPath("$.name").value("Tedenski nakup"))
+                .andExpect(jsonPath("$.items.length()").value(2));
+    }
+
+    @Test
+    void editingRequiresAuthenticationAndOwnership() throws Exception {
+        MockHttpSession owner = login();
+        String url = LISTS + "/" + createList(owner);
+        String body = "{\"name\":\"Nov naslov\"}";
+        mvc.perform(get(url)).andExpect(status().isUnauthorized());
+        mvc.perform(put(url).contentType(MediaType.APPLICATION_JSON).content(body))
+                .andExpect(status().isUnauthorized());
+        MockHttpSession other = login();
+        mvc.perform(get(url).session(other)).andExpect(status().isForbidden());
+        mvc.perform(put(url).session(other).contentType(MediaType.APPLICATION_JSON).content(body))
+                .andExpect(status().isForbidden());
+        mvc.perform(post(url + "/items").session(other).contentType(MediaType.APPLICATION_JSON).content(body))
+                .andExpect(status().isForbidden());
+        mvc.perform(get(url).session(owner)).andExpect(status().isOk())
+                .andExpect(jsonPath("$.name").value("Tedenski nakup"))
+                .andExpect(jsonPath("$.items.length()").value(2));
+    }
+
+    private String createList(MockHttpSession owner) throws Exception {
+        String result = mvc.perform(post(LISTS).session(owner).contentType(MediaType.APPLICATION_JSON).content(SHOPPING_LIST))
+                .andExpect(status().isCreated()).andReturn().getResponse().getContentAsString();
+        return new JsonMapper().readTree(result).get("id").asText();
     }
 
     private MockHttpSession login() throws Exception {
