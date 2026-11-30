@@ -409,6 +409,11 @@ Operacija dodajanja komentarja preveri, da besedilo ni prazno ali sestavljeno sa
 - Odvisnosti: črtkani puščici iz razreda UpravljanjeReceptov kažeta uporabo razredov Recept in KriterijiIskanja.
 Gost je akter iz DPU, ne samostojen shranjen domenski objekt; zato ga v razrednem diagramu ne modeliramo z dedovanjem. Operacije, označene z {načrt}, prikazujejo predvidene funkcionalnosti (npr. ogled lastnih receptov, časovni filter, obvezno preverjanje sestavin in brisanje lastnega komentarja); {model} označuje konceptualno operacijo. Starejši podrobni opis PU-03 predvideva spreminjanje oziroma umik ocene, medtem ko aktualna zgodba US-1 in implementacija dovoljujeta samo eno nespremenljivo oceno na uporabnika in recept. Diagram sledi aktualni zgodbi US-1; to razliko je treba uskladiti v projektni dokumentaciji.
 
+## Uporabniške zgodbe – Vaja 8
+
+Uporabniške zgodbe, sprejemni kriteriji in podrobnosti implementacije novih funkcionalnosti so opisani v dokumentu:
+
+[Uporabniške zgodbe – Vaja 8](docs/user-stories_v2.md)
 
 
 
