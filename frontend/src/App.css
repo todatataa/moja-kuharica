@@ -114,6 +114,25 @@ button:focus-visible { outline: 2px solid var(--basil); outline-offset: 2px; }
 .comment-meta strong { overflow-wrap: anywhere; }
 .comment-meta time, .comment-hint { color: var(--muted); font-size: 0.9rem; }
 
+/* ---------- nakupovalni seznami ---------- */
+.shopping-lists { margin-top: 12px; }
+.shopping-lists .list-head { align-items: center; flex-wrap: wrap; gap: 12px; }
+.shopping-form { margin: 16px 0; padding: 16px; border: 1px solid var(--line); }
+.shopping-form fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+.shopping-form legend { font-weight: 600; margin-bottom: 12px; }
+.shopping-fields, .shopping-item { display: grid; gap: 12px; }
+.shopping-fields { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
+.shopping-item { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) auto; align-items: start; }
+.shopping-item button { align-self: center; }
+.shopping-saved-items { padding: 0; margin: 8px 0 0; list-style: none; }
+.shopping-saved-items li { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 12px; overflow-wrap: anywhere; }
+@media (max-width: 520px) {
+  .shopping-fields { grid-template-columns: 1fr; }
+  .shopping-item { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 4px 12px; margin-bottom: 12px; }
+  .shopping-item label { margin-bottom: 0; }
+  .shopping-item button { justify-self: start; }
+}
+
 .empty { padding: 32px 0; color: var(--muted); }
 
 /* ---------- iskanje, razvrščanje, strani ---------- */

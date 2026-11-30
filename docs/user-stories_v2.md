@@ -19,7 +19,7 @@ Za ustvarjanje in urejanje nakupovalnih seznamov ter ogled lastnih receptov prek
 
 ## Splošno za vse zgodbe
 
-**Odvisnost med zgodbami.** US-5 uporablja nakupovalni seznam, ustvarjen v US-4. US-6 uporablja obstoječo prijavo in podatke o avtorjih receptov.
+**Odvisnost med zgodbami.** US-6 uporablja nakupovalni seznam, ustvarjen v US-5. US-4 uporablja obstoječo prijavo in podatke o avtorjih receptov.
 
 
 ## US-4: Ogled svojih receptov
@@ -123,14 +123,14 @@ Preverjeni scenariji:
 
 ### Uporabniška zgodba
 
-Kot **prijavljen uporabnik** želim **ustvariti nakupovalni seznam z imenom**, da **lahko pripravim ločen seznam za posamezen nakup**.
+Kot **prijavljen uporabnik** želim **ustvariti nakupovalni seznam z naslovom, datumom nakupa in postavkami s količinami**, da **lahko pripravim ločen seznam za posamezen nakup**.
 
 ### Sprejemni kriteriji
 
 1. **Uspešno ustvarjanje**
    - **Given:** sem prijavljen in imam odprt obrazec za nov nakupovalni seznam,
-   - **When:** vnesem ime »Tedenski nakup« in potrdim ustvarjanje,
-   - **Then:** se ustvari prazen seznam z imenom »Tedenski nakup«, ki se takoj prikaže med mojimi nakupovalnimi seznami.
+   - **When:** vnesem naslov »Tedenski nakup«, izberem datum nakupa, dodam sestavino »Mleko« s količino »2 l« in shranim seznam,
+   - **Then:** se med mojimi nakupovalnimi seznami takoj prikaže »Tedenski nakup« z izbranim datumom in postavko »Mleko – 2 l«.
 
 2. **Prazno ali predolgo ime**
    - **Given:** sem prijavljen in imam odprt obrazec za nov seznam,
@@ -144,17 +144,17 @@ Kot **prijavljen uporabnik** želim **ustvariti nakupovalni seznam z imenom**, d
 
 ### Podrobnosti implementacije
 
-- Entiteta `ShoppingList` vsebuje ID, ime in povezavo z lastnikom.
+- Entiteta `ShoppingList` vsebuje ID, naslov, datum nakupa in povezavo z lastnikom. Vsaka `ShoppingListItem` vsebuje sestavino in količino ter pripada seznamu.
 - `POST /api/shopping-lists` ustvari seznam za trenutno prijavljenega uporabnika in vrne `201`.
 - `GET /api/shopping-lists` vrne nakupovalne sezname trenutno prijavljenega uporabnika.
-- Zaledje odstrani presledke na začetku in koncu imena ter preveri, ali ima ime od 1 do 100 znakov.
-- Obličje prikaže gumb »Ustvari seznam«. Prijavljenemu uporabniku odpre obrazec, neprijavljenemu pa prikaže poziv k prijavi.
+- Zaledje preveri naslov od 1 do 100 znakov, obvezen datum nakupa ter ime in količino vsake vnesene postavke.
+- Obličje prikaže gumb »Ustvari seznam«. Prijavljenemu uporabniku odpre obrazec za naslov, datum in poljubno število postavk. Neprijavljenemu uporabniku prikaže poziv k prijavi.
 
 ### Naloge (sub-issues)
 
 | Naloga | Opis | Odgovorni |
 |---|---|---|
-| US-5.1 Zaledje: ustvarjanje nakupovalnega seznama | Entiteta `ShoppingList`, repozitorij, končni točki za ustvarjanje in branje lastnih seznamov, preverjanje imena od 1 do 100 znakov ter določitev lastnika iz prijavne seje. | Branka Jelača |
-| US-5.2 Obličje: ustvarjanje nakupovalnega seznama | Gumb »Ustvari seznam«, obrazec za vnos imena, prikaz novega seznama med mojimi nakupovalnimi seznami, sporočilo ob neveljavnem imenu in poziv k prijavi za neprijavljenega uporabnika. | Branka Jelača |
+| US-5.1 Zaledje: ustvarjanje nakupovalnega seznama | Entiteti `ShoppingList` in `ShoppingListItem`, končni točki za ustvarjanje in branje lastnih seznamov, preverjanje vnosa ter določitev lastnika iz prijavne seje. | Branka Jelača |
+| US-5.2 Obličje: ustvarjanje nakupovalnega seznama | Gumb »Ustvari seznam«, obrazec za vnos naslova, datuma, sestavin in količin, prikaz novega seznama med mojimi nakupovalnimi seznami, sporočilo ob neveljavnem vnosu in poziv k prijavi za neprijavljenega uporabnika. | Branka Jelača |
 
 ---

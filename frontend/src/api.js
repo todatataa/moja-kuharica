@@ -13,6 +13,10 @@ export const MY_RECIPES_API =
 
 
 
+export const SHOPPING_LISTS_API =
+    import.meta.env.VITE_SHOPPING_LISTS_URL ||
+    "http://localhost:8080/api/shopping-lists";
+
 // Piškotek seje (JSESSIONID) brskalnik pošlje samo, če je nastavljen credentials: "include".
 export function apiFetch(url, options = {}) {
   return fetch(url, { credentials: "include", ...options });

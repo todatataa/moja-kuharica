@@ -3,6 +3,7 @@ import "./App.css";
 import { API, FAVORITES_API, MY_RECIPES_API, apiFetch } from "./api";
 import { useAuth } from "./AuthContext";
 import AuthPanel from "./AuthPanel";
+import ShoppingLists from "./ShoppingLists";
 import RecipeComments from "./RecipeComments";
 import RecipeRating, { RatingSummary } from "./RecipeRating";
 
@@ -30,6 +31,7 @@ export default function App() { //nova stanja
   const [recipes, setRecipes] = useState([]);
   const [favorites, setFavorites] = useState([]);
   const [showFavorites, setShowFavorites] = useState(false);
+  const [showShoppingLists, setShowShoppingLists] = useState(false);
   const [myRecipes, setMyRecipes] = useState([]);
   const [showMyRecipes, setShowMyRecipes] = useState(false);
   const [myRecipesLoading, setMyRecipesLoading] = useState(false);
@@ -440,8 +442,9 @@ export default function App() { //nova stanja
                 onClick={() => {
                   setShowFavorites(false);
                   setShowMyRecipes(false);
+                  setShowShoppingLists(false);
                 }}
-                aria-pressed={!showFavorites && !showMyRecipes}
+                aria-pressed={!showFavorites && !showMyRecipes && !showShoppingLists}
             >
               Vsi recepti
             </button>
@@ -452,6 +455,7 @@ export default function App() { //nova stanja
                       type="button"
                       className="btn-text"
                       onClick={() => {
+                        setShowShoppingLists(false);
                         setShowFavorites(true);
                         setShowMyRecipes(false);
                       }}
@@ -460,23 +464,46 @@ export default function App() { //nova stanja
                     ♥ Moji priljubljeni
                   </button>
 
-                  <button
-                      type="button"
-                      className="btn-text"
-                      onClick={() => {
-                        setShowMyRecipes(true);
-                        setShowFavorites(false);
-                      }}
-                      aria-pressed={showMyRecipes}
-                  >
-                    Moji recepti
-                  </button>
                 </>
+            )}
+            <button
+              className="btn-text"
+              type="button"
+              aria-pressed={showShoppingLists}
+              onClick={() => {
+                setShowFavorites(false);
+                setShowMyRecipes(false);
+                setShowShoppingLists(true);
+              }}
+            >
+              Moj nakupovalni seznam
+            </button>
+            {user && (
+              <button
+                type="button"
+                className="btn-text"
+                onClick={() => {
+                  setShowShoppingLists(false);
+                  setShowMyRecipes(true);
+                  setShowFavorites(false);
+                }}
+                aria-pressed={showMyRecipes}
+              >
+                Moji recepti
+              </button>
             )}
           </div>
 
+          {showShoppingLists && (
+            <ShoppingLists
+              key={user?.id ?? "guest"}
+              user={user}
+              authLoading={loading}
+              onSessionExpired={sessionExpired}
+            />
+          )}
 
-
+          <div hidden={showShoppingLists}>
           <div className="list-head">
             <h2>
               {showMyRecipes
@@ -639,6 +666,7 @@ export default function App() { //nova stanja
               </button>
             </nav>
           )}
+          </div>
         </section>
       </div>
     </div>
