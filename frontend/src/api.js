@@ -6,6 +6,13 @@ export const FAVORITES_API =
     "http://localhost:8080/api/me/favorites";
 
 
+// US-4.2: Recepti trenutno prijavljenega uporabnika
+export const MY_RECIPES_API =
+    import.meta.env.VITE_MY_RECIPES_URL ||
+    "http://localhost:8080/api/me/recipes";
+
+
+
 // Piškotek seje (JSESSIONID) brskalnik pošlje samo, če je nastavljen credentials: "include".
 export function apiFetch(url, options = {}) {
   return fetch(url, { credentials: "include", ...options });
