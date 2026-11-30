@@ -1,6 +1,27 @@
 
 # Uporabniške zgodbe – Vaja 8
 
+Dokument vsebuje uporabniške zgodbe za ustvarjanje in urejanje nakupovalnih seznamov ter ogled lastnih receptov v aplikaciji Moja kuharica.
+
+## Pregled
+
+| ID | Zgodba | Prioriteta | Ocena zahtevnosti (SP) | Odgovorni član |
+|---|---|---|---|---|
+| US-4 | Ogled lastnih receptov prek profila | Visoka | 5 | Janja Đokić |
+| US-5 | Ustvarjanje nakupovalnega seznama | Visoka | 5 | Branka Jelača |
+| US-6 | Urejanje nakupovalnega seznama | Visoka | 5 | Ivan Todić |
+
+**Ocena zahtevnosti:** v točkah zgodbe (SP), kjer 1 pomeni zelo majhno in 8 veliko delo.
+
+## Predpogoj: registracija in prijava uporabnikov
+
+Za ustvarjanje in urejanje nakupovalnih seznamov ter ogled lastnih receptov prek profila mora biti uporabnik prijavljen. Zaledje določi trenutnega uporabnika iz obstoječe prijavne seje.
+
+## Splošno za vse zgodbe
+
+**Odvisnost med zgodbami.** US-5 uporablja nakupovalni seznam, ustvarjen v US-4. US-6 uporablja obstoječo prijavo in podatke o avtorjih receptov.
+
+
 ## US-4: Ogled svojih receptov
 
 ### Uporabniška zgodba
@@ -92,3 +113,48 @@ Preverjeni scenariji:
 
 - US-4.1: Zaledje – pridobivanje receptov prijavljenega uporabnika.
 - US-4.2: Obličje – prikaz svojih receptov.
+
+## US-5: Ustvarjanje nakupovalnega seznama
+
+**Odgovorni član:** Branka Jelača  
+**Prioriteta:** Visoka  
+**Ocena zahtevnosti:** 5 SP  
+**GitHub Issue:** TODO – vstavi povezavo do issueja za US-4.
+
+### Uporabniška zgodba
+
+Kot **prijavljen uporabnik** želim **ustvariti nakupovalni seznam z imenom**, da **lahko pripravim ločen seznam za posamezen nakup**.
+
+### Sprejemni kriteriji
+
+1. **Uspešno ustvarjanje**
+   - **Given:** sem prijavljen in imam odprt obrazec za nov nakupovalni seznam,
+   - **When:** vnesem ime »Tedenski nakup« in potrdim ustvarjanje,
+   - **Then:** se ustvari prazen seznam z imenom »Tedenski nakup«, ki se takoj prikaže med mojimi nakupovalnimi seznami.
+
+2. **Prazno ali predolgo ime**
+   - **Given:** sem prijavljen in imam odprt obrazec za nov seznam,
+   - **When:** poskusim shraniti seznam s praznim imenom, imenom iz samih presledkov ali imenom, daljšim od 100 znakov,
+   - **Then:** se seznam ne ustvari in prikaže se sporočilo, da mora ime imeti od 1 do 100 znakov.
+
+3. **Neprijavljen uporabnik**
+   - **Given:** nisem prijavljen,
+   - **When:** kliknem »Ustvari seznam«,
+   - **Then:** se seznam ne ustvari in prikaže se sporočilo »Za ustvarjanje nakupovalnega seznama se moraš prijaviti.«
+
+### Podrobnosti implementacije
+
+- Entiteta `ShoppingList` vsebuje ID, ime in povezavo z lastnikom.
+- `POST /api/shopping-lists` ustvari seznam za trenutno prijavljenega uporabnika in vrne `201`.
+- `GET /api/shopping-lists` vrne nakupovalne sezname trenutno prijavljenega uporabnika.
+- Zaledje odstrani presledke na začetku in koncu imena ter preveri, ali ima ime od 1 do 100 znakov.
+- Obličje prikaže gumb »Ustvari seznam«. Prijavljenemu uporabniku odpre obrazec, neprijavljenemu pa prikaže poziv k prijavi.
+
+### Naloge (sub-issues)
+
+| Naloga | Opis | Odgovorni |
+|---|---|---|
+| US-5.1 Zaledje: ustvarjanje nakupovalnega seznama | Entiteta `ShoppingList`, repozitorij, končni točki za ustvarjanje in branje lastnih seznamov, preverjanje imena od 1 do 100 znakov ter določitev lastnika iz prijavne seje. | Branka Jelača |
+| US-5.2 Obličje: ustvarjanje nakupovalnega seznama | Gumb »Ustvari seznam«, obrazec za vnos imena, prikaz novega seznama med mojimi nakupovalnimi seznami, sporočilo ob neveljavnem imenu in poziv k prijavi za neprijavljenega uporabnika. | Branka Jelača |
+
+---
