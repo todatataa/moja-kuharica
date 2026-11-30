@@ -300,7 +300,7 @@ Mape `target/` in `node_modules/`, datoteke `.env`, gesla in ključe ter nastavi
 - Napake pri klicih API-ja se obravnavajo (`try/catch`) in uporabniku se prikaže sporočilo.
 
 ## 8. DPU
-<img width="696" height="592" alt="Moja-Kuharica-DPU (2)" src="https://github.com/user-attachments/assets/711e2821-91d4-4f67-9f9c-b09e5f76cdcf" />
+<img width="696" height="752" alt="Moja-Kuharica-DPU" src="https://github.com/user-attachments/assets/d6640efb-fa03-4d44-8f28-367066c58dec" />
 
 
 ## 9. Vizija projekta
