@@ -219,6 +219,17 @@ Parametri za `GET /api/recipes`:
 
 ## 6. Navodila za razvijalce
 
+### Enotni testi zaledja
+
+Enotni testi so v mapi [backend/src/test/java/si/feri/backend](backend/src/test/java/si/feri/backend). Opisi testov, razdelitev dela in analiza rezultatov so v mapi [testiranje](testiranje), v datoteki [porocilo_testiranja.md](testiranje/porocilo_testiranja.md).
+
+Za zagon enotnih testov ocenjevanja in priljubljenih na Windows iz korena projekta uporabi:
+
+```powershell
+cd backend
+.\mvnw.cmd '-Dtest=RecipeRatingUnitTest,FavoriteRecipeLookupUnitTest,FavoriteRecipeServiceTest' test
+```
+
 ### Delo z repozitorijem
 
 1. Veja `main` je vedno delujoča. Neposredno vanjo ne pišemo.
