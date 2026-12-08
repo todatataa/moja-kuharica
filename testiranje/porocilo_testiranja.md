@@ -27,6 +27,8 @@ Razred `FavoriteRecipeServiceTest` preverja uspešno dodajanje in odstranjevanje
 
 ## Analiza rezultatov
 
-Skupni zagon razredov `RecipeRatingUnitTest`, `FavoriteRecipeLookupUnitTest` in `FavoriteRecipeServiceTest` z Mavenom in JDK 21 je izvedel osem testov. Vsi štirje Brankini in vsi štirje Janjini testi so uspeli, brez napak ali preskočenih testov. V preverjenih scenarijih testi niso odkrili napak v kodi zaledja, zato popravki niso bili potrebni.
+### Branka Jelača
+
+Vsi štirje testi iz razredov `RecipeRatingUnitTest` in `FavoriteRecipeLookupUnitTest` so pri zagonu z Mavenom in JDK 21 uspeli, brez napak ali preskočenih testov. V preverjenih scenarijih testi niso odkrili napak v kodi zaledja, zato popravki niso bili potrebni.
 
 V lokalnem okolju se je samodejno pripenjanje agenta Mockito ustavilo. Ponovni zagon z agentom, podanim ob zagonu JVM, je uspel.
