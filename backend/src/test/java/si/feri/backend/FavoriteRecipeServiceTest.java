@@ -1,6 +1,9 @@
 
 package si.feri.backend;
 
+import si.feri.backend.repository.FavoriteRecipeRepository;
+import si.feri.backend.repository.RecipeRepository;
+
 import org.springframework.http.HttpStatus;
 import org.springframework.web.server.ResponseStatusException;
 import static org.junit.jupiter.api.Assertions.*;

@@ -1,5 +1,8 @@
 
-package si.feri.backend;
+package si.feri.backend.controller;
+
+import si.feri.backend.RegisterRequest;
+import si.feri.backend.RegistrationService;
 
 import io.swagger.v3.oas.annotations.Operation;
 import org.springframework.http.HttpStatus;

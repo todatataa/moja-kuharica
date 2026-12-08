@@ -1,5 +1,10 @@
 
-package si.feri.backend;
+package si.feri.backend.controller;
+
+import si.feri.backend.AppUser;
+import si.feri.backend.FavoriteRecipeService;
+import si.feri.backend.Recipe;
+import si.feri.backend.repository.UserRepository;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;

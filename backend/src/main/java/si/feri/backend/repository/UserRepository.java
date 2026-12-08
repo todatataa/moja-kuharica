@@ -1,5 +1,7 @@
 
-package si.feri.backend;
+package si.feri.backend.repository;
+
+import si.feri.backend.AppUser;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 import java.util.Optional;

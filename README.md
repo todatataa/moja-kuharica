@@ -66,8 +66,8 @@ moja-kuharica/
 │   ├── src/main/java/si/feri/backend/
 │   │   ├── BackendApplication.java   vstopna točka aplikacije
 │   │   ├── Recipe.java               entiteta (tabela recipe)
-│   │   ├── RecipeRepository.java     dostop do baze (Spring Data JPA)
-│   │   ├── RecipeController.java     REST končne točke
+│   │   ├── repository/               repozitoriji Spring Data JPA
+│   │   ├── controller/               kontrolerji REST API-ja
 │   │   └── PagedResponse.java        odgovor s paginacijo
 │   ├── src/main/resources/
 │   │   └── application.properties    nastavitve (povezava z bazo)
@@ -218,6 +218,17 @@ Parametri za `GET /api/recipes`:
 | `direction` | `desc` | `asc` ali `desc` |
 
 ## 6. Navodila za razvijalce
+
+### Enotni testi zaledja
+
+Enotni testi so v mapi [backend/src/test/java/si/feri/backend](backend/src/test/java/si/feri/backend). Opisi testov, razdelitev dela in analiza rezultatov so v mapi [testiranje](testiranje), v datoteki [porocilo_testiranja.md](testiranje/porocilo_testiranja.md).
+
+Za zagon enotnih testov ocenjevanja in priljubljenih na Windows iz korena projekta uporabi:
+
+```powershell
+cd backend
+.\mvnw.cmd '-Dtest=RecipeRatingUnitTest,FavoriteRecipeLookupUnitTest,FavoriteRecipeServiceTest' test
+```
 
 ### Delo z repozitorijem
 

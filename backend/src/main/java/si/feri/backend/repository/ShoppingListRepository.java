@@ -1,4 +1,6 @@
-package si.feri.backend;
+package si.feri.backend.repository;
+
+import si.feri.backend.ShoppingList;
 
 import org.springframework.data.jpa.repository.EntityGraph;
 import org.springframework.data.jpa.repository.JpaRepository;

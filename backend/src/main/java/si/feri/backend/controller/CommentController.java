@@ -1,4 +1,7 @@
-package si.feri.backend;
+package si.feri.backend.controller;
+
+import si.feri.backend.CommentResponse;
+import si.feri.backend.CommentService;
 
 import io.swagger.v3.oas.annotations.Operation;
 import org.springframework.http.HttpStatus;

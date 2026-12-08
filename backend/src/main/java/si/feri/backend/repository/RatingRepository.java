@@ -1,4 +1,6 @@
-package si.feri.backend;
+package si.feri.backend.repository;
+
+import si.feri.backend.Rating;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Modifying;

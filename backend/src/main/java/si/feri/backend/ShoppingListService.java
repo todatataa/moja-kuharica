@@ -1,5 +1,8 @@
 package si.feri.backend;
 
+import si.feri.backend.repository.ShoppingListRepository;
+import si.feri.backend.repository.UserRepository;
+
 import org.springframework.http.HttpStatus;
 import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Service;
@@ -8,8 +11,8 @@ import org.springframework.web.server.ResponseStatusException;
 
 import java.time.LocalDate;
 
-import static si.feri.backend.ShoppingListController.ItemResponse;
-import static si.feri.backend.ShoppingListController.ShoppingListResponse;
+import static si.feri.backend.controller.ShoppingListController.ItemResponse;
+import static si.feri.backend.controller.ShoppingListController.ShoppingListResponse;
 
 @Service
 @Transactional
