@@ -1,5 +1,9 @@
 package si.feri.backend;
 
+import si.feri.backend.repository.CommentRepository;
+import si.feri.backend.repository.RecipeRepository;
+import si.feri.backend.repository.UserRepository;
+
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;

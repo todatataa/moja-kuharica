@@ -1,4 +1,11 @@
-package si.feri.backend;
+package si.feri.backend.controller;
+
+import si.feri.backend.AppUser;
+import si.feri.backend.PagedResponse;
+import si.feri.backend.repository.RatingRepository;
+import si.feri.backend.Recipe;
+import si.feri.backend.repository.RecipeRepository;
+import si.feri.backend.repository.UserRepository;
 
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;

@@ -1,5 +1,7 @@
 
-package si.feri.backend;
+package si.feri.backend.repository;
+
+import si.feri.backend.Recipe;
 
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;

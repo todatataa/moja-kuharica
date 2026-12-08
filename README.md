@@ -66,8 +66,8 @@ moja-kuharica/
 │   ├── src/main/java/si/feri/backend/
 │   │   ├── BackendApplication.java   vstopna točka aplikacije
 │   │   ├── Recipe.java               entiteta (tabela recipe)
-│   │   ├── RecipeRepository.java     dostop do baze (Spring Data JPA)
-│   │   ├── RecipeController.java     REST končne točke
+│   │   ├── repository/               repozitoriji Spring Data JPA
+│   │   ├── controller/               kontrolerji REST API-ja
 │   │   └── PagedResponse.java        odgovor s paginacijo
 │   ├── src/main/resources/
 │   │   └── application.properties    nastavitve (povezava z bazo)

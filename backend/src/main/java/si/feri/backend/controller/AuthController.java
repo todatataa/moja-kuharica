@@ -1,4 +1,9 @@
-package si.feri.backend;
+package si.feri.backend.controller;
+
+import si.feri.backend.AppUser;
+import si.feri.backend.CurrentUserResponse;
+import si.feri.backend.LoginRequest;
+import si.feri.backend.repository.UserRepository;
 
 import io.swagger.v3.oas.annotations.Operation;
 import jakarta.servlet.http.HttpServletRequest;

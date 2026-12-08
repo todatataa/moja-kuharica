@@ -1,5 +1,10 @@
 package si.feri.backend;
 
+import si.feri.backend.controller.FavoriteRecipeController;
+import si.feri.backend.repository.FavoriteRecipeRepository;
+import si.feri.backend.repository.RecipeRepository;
+import si.feri.backend.repository.UserRepository;
+
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;

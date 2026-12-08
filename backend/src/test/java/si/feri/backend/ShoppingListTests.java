@@ -1,5 +1,7 @@
 package si.feri.backend;
 
+import si.feri.backend.repository.UserRepository;
+
 import jakarta.persistence.EntityManager;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;

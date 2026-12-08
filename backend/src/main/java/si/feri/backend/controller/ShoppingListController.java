@@ -1,4 +1,10 @@
-package si.feri.backend;
+package si.feri.backend.controller;
+
+import si.feri.backend.AppUser;
+import si.feri.backend.ShoppingList;
+import si.feri.backend.repository.ShoppingListRepository;
+import si.feri.backend.ShoppingListService;
+import si.feri.backend.repository.UserRepository;
 
 import io.swagger.v3.oas.annotations.Operation;
 import org.springframework.http.HttpStatus;
@@ -110,7 +116,7 @@ public class ShoppingListController {
 
     public record ShoppingListResponse(Long id, String name, LocalDate shoppingDate,
                                        List<ItemResponse> items) {
-        static ShoppingListResponse from(ShoppingList list) {
+        public static ShoppingListResponse from(ShoppingList list) {
             return new ShoppingListResponse(list.getId(), list.getName(), list.getShoppingDate(),
                     list.getItems().stream()
                             .map(item -> new ItemResponse(item.getId(), item.getName(), item.getQuantity()))
