@@ -227,7 +227,7 @@ Za zagon enotnih testov ocenjevanja in priljubljenih na Windows iz korena projek
 
 ```powershell
 cd backend
-.\mvnw.cmd '-Dtest=RecipeRatingUnitTest,FavoriteRecipeLookupUnitTest,FavoriteRecipeServiceTest' test
+.\mvnw.cmd '-Dtest=RecipeRatingUnitTest,RecipeRatingSubmissionUnitTest,FavoriteRecipeLookupUnitTest,FavoriteRecipeServiceTest' test
 ```
 
 ### Delo z repozitorijem
