@@ -13,9 +13,6 @@
 
 Testa 1 in 2 sta v razredu `RecipeRatingUnitTest`, testa 3 in 4 pa v razredu `FavoriteRecipeLookupUnitTest`. Anotacija `@Test` označi posamezen test, `@BeforeEach` pa pripravo pred vsakim testom. Mockito nadomesti repozitorije in omogoča preverjanje posredovane ocene, poizvedbe za pravega uporabnika in vrnjenega rezultata brez povezave z bazo.
 
-### Janja Đokić
-
-Razred `FavoriteRecipeServiceTest` preverja uspešno dodajanje in odstranjevanje priljubljenega recepta, preprečevanje podvojenega zapisa in zavrnitev dodajanja neobstoječega recepta s statusom `404`. Ti scenariji preverjajo spremembe seznama priljubljenih in odziv na napake.
 
 ## Člani skupine in razdelitev dela
 
