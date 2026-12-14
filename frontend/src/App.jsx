@@ -6,6 +6,7 @@ import AuthPanel from "./AuthPanel";
 import ShoppingLists from "./ShoppingLists";
 import RecipeComments from "./RecipeComments";
 import RecipeRating, { RatingSummary } from "./RecipeRating";
+import RecipeNutrition from "./RecipeNutrition";
 
 const PAGE_SIZE = 5;
 
@@ -689,6 +690,7 @@ export default function App() { //nova stanja
                               <h4>Navodila</h4>
                               <p>{detail.instructions}</p>
                             </div>
+                            <RecipeNutrition recipe={detail} />
                           </div>
                           <RecipeRating
                             key={`${detail.id}:${user?.id ?? "guest"}`}

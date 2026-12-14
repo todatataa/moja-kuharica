@@ -100,6 +100,16 @@ button:focus-visible { outline: 2px solid var(--basil); outline-offset: 2px; }
 .detail li { margin-bottom: 2px; }
 .detail p { margin: 0; white-space: pre-line; max-width: 60ch; }
 
+.nutrition { grid-column: 1 / -1; }
+.nutrition dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+  gap: 12px;
+  margin: 0;
+}
+.nutrition dt, .nutrition p { color: var(--muted); font-size: 0.9rem; }
+.nutrition dd { margin: 4px 0 0; color: var(--basil-dark); font-weight: 600; }
+
 /* ---------- ocenjevanje ---------- */
 .rating-summary { margin: 0 0 8px; color: var(--muted); font-size: 0.9rem; }
 .rating-summary span { color: #835811; }
