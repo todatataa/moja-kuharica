@@ -23,6 +23,7 @@ import org.springframework.web.server.ResponseStatusException;
 import tools.jackson.databind.JsonNode;
 
 import java.util.Set;
+import java.math.BigDecimal;
 
 @RestController
 @RequestMapping("/api/recipes")
@@ -59,15 +60,45 @@ public class RecipeController {
         }
     }
 
+    // Preverjanje hranilnih vrednosti recepta
+    private void validateNutrition(Recipe recipe) {
+
+        if ((recipe.getCalories() != null &&
+                recipe.getCalories().compareTo(BigDecimal.ZERO) < 0)
+
+                || (recipe.getProtein() != null &&
+                recipe.getProtein().compareTo(BigDecimal.ZERO) < 0)
+
+                || (recipe.getCarbohydrates() != null &&
+                recipe.getCarbohydrates().compareTo(BigDecimal.ZERO) < 0)
+
+                || (recipe.getFat() != null &&
+                recipe.getFat().compareTo(BigDecimal.ZERO) < 0)) {
+
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST,
+                    "Hranilne vrednosti ne smejo biti negativne."
+            );
+        }
+    }
+
+
+
     // CREATE
     @Operation(summary = "Doda nov recept")
     @PostMapping
-    public Recipe create(@RequestBody Recipe recipe, Authentication authentication) {
+    public Recipe create(@RequestBody Recipe recipe,
+                         Authentication authentication) {
+
         recipe.setId(null);
-        // Avtorja vedno določi strežnik, ne odjemalec.
         recipe.setOwnerId(currentUserId(authentication));
+
+        // Preverimo hranilne vrednosti pred shranjevanjem
+        validateNutrition(recipe);
+
         return repository.save(recipe);
     }
+
 
     // READ vsi
     @Operation(summary = "Vrne recepte z iskanjem, paginacijo in razvrščanjem")
@@ -149,11 +180,17 @@ public class RecipeController {
         return repository.findById(id)
                 .map(existing -> {
                     requireOwner(existing, userId);
+                    validateNutrition(updated);
                     existing.setTitle(updated.getTitle());
                     existing.setDescription(updated.getDescription());
                     existing.setIngredients(updated.getIngredients());
                     existing.setInstructions(updated.getInstructions());
                     existing.setPreparationTimeMinutes(updated.getPreparationTimeMinutes());
+                    // Posodobitev hranilnih vrednosti na eno porcijo
+                    existing.setCalories(updated.getCalories());
+                    existing.setProtein(updated.getProtein());
+                    existing.setCarbohydrates(updated.getCarbohydrates());
+                    existing.setFat(updated.getFat());
                     return ResponseEntity.ok(repository.save(existing));
                 })
                 .orElse(ResponseEntity.notFound().build());

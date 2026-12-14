@@ -26,6 +26,19 @@ public class Recipe {
 
     private int preparationTimeMinutes;
 
+    // Hranilne vrednosti na eno porcijo
+    @Column(precision = 10, scale = 2)
+    private BigDecimal calories;
+
+    @Column(precision = 10, scale = 2)
+    private BigDecimal protein;
+
+    @Column(precision = 10, scale = 2)
+    private BigDecimal carbohydrates;
+
+    @Column(precision = 10, scale = 2)
+    private BigDecimal fat;
+
     // Id avtorja recepta. Stari recepti iz časa pred prijavo ga nimajo (null).
     private Long ownerId;
 
@@ -63,4 +76,36 @@ public class Recipe {
 
     public Long getOwnerId() { return ownerId; }
     public void setOwnerId(Long ownerId) { this.ownerId = ownerId; }
+
+    public BigDecimal getCalories() {
+        return calories;
+    }
+
+    public void setCalories(BigDecimal calories) {
+        this.calories = calories;
+    }
+
+    public BigDecimal getProtein() {
+        return protein;
+    }
+
+    public void setProtein(BigDecimal protein) {
+        this.protein = protein;
+    }
+
+    public BigDecimal getCarbohydrates() {
+        return carbohydrates;
+    }
+
+    public void setCarbohydrates(BigDecimal carbohydrates) {
+        this.carbohydrates = carbohydrates;
+    }
+
+    public BigDecimal getFat() {
+        return fat;
+    }
+
+    public void setFat(BigDecimal fat) {
+        this.fat = fat;
+    }
 }
