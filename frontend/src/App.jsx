@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import "./App.css";
-import { API, FAVORITES_API, MY_RECIPES_API, apiFetch } from "./api";
+import { API, FAVORITES_API, MY_RECIPES_API, apiFetch, errorMessage } from "./api";
 import { useAuth } from "./AuthContext";
 import AuthPanel from "./AuthPanel";
 import ShoppingLists from "./ShoppingLists";
@@ -18,12 +18,46 @@ const SORT_OPTIONS = [
   { value: "preparationTimeMinutes,desc", label: "Najdaljši čas" },
 ];
 
+const nutritionFields = [
+  { name: "calories", label: "Kalorije (kcal)" },
+  { name: "protein", label: "Beljakovine (g)" },
+  { name: "carbohydrates", label: "Ogljikovi hidrati (g)" },
+  { name: "fat", label: "Maščobe (g)" },
+];
+
+function NutritionInput({ name, label, value, onChange }) {
+  const [error, setError] = useState("");
+
+  const validate = (event) => {
+    const { validity } = event.currentTarget;
+    if (validity.badInput) setError("Vnesite veljavno število.");
+    else if (validity.rangeUnderflow) setError("Vrednost ne sme biti negativna.");
+    else if (validity.rangeOverflow) setError("Največja dovoljena vrednost je 99 999 999,99.");
+    else if (validity.stepMismatch) setError("Vnesite največ dve decimalni mesti.");
+    else setError("");
+  };
+
+  return (
+    <label>
+      {label}
+      <input type="number" name={name} min="0" max="99999999.99" step="0.01"
+        value={value} onChange={onChange} onInput={validate} onInvalid={validate}
+        aria-invalid={Boolean(error)} aria-describedby={error ? name + "-error" : undefined} />
+      {error && <span id={name + "-error"} role="alert">{error}</span>}
+    </label>
+  );
+}
+
 const emptyForm = {
   title: "",
   description: "",
   ingredients: "",
   instructions: "",
   preparationTimeMinutes: "",
+  calories: "",
+  protein: "",
+  carbohydrates: "",
+  fat: "",
 };
 
 export default function App() { //nova stanja
@@ -273,6 +307,10 @@ export default function App() { //nova stanja
   const handleSubmit = async (e) => {
     e.preventDefault();
     const body = { ...form, preparationTimeMinutes: Number(form.preparationTimeMinutes) || 0 };
+    // Prazno polje pomeni manjkajoč podatek, tudi pri brisanju obstoječe vrednosti.
+    for (const { name } of nutritionFields) {
+      body[name] = form[name] === "" ? null : Number(form[name]);
+    }
     const url = editingId ? `${API}/${editingId}` : API;
     try {
       const res = await apiFetch(url, {
@@ -282,6 +320,10 @@ export default function App() { //nova stanja
       });
       if (handleAuthFailure(res)) return;
       if (handleForbidden(res)) return;
+      if (res.status === 400) {
+        say(await errorMessage(res, "Preverite vnesene podatke recepta."), true);
+        return;
+      }
       if (!res.ok) throw new Error();
       if (!editingId) {
         // nov recept: počisti iskanje in pojdi na prvo stran
@@ -331,6 +373,10 @@ export default function App() { //nova stanja
       ingredients: r.ingredients ?? "",
       instructions: r.instructions ?? "",
       preparationTimeMinutes: r.preparationTimeMinutes ?? "",
+      calories: r.calories ?? "",
+      protein: r.protein ?? "",
+      carbohydrates: r.carbohydrates ?? "",
+      fat: r.fat ?? "",
     });
     say("");
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -415,6 +461,14 @@ export default function App() { //nova stanja
                 Čas priprave (minute)
                 <input type="number" min="0" name="preparationTimeMinutes" value={form.preparationTimeMinutes} onChange={handleChange} placeholder="30" />
               </label>
+              <fieldset className="nutrition-fields" key={editingId ?? "new"}>
+                <legend>Hranilne vrednosti na porcijo</legend>
+                <p>Vnos je neobvezen.</p>
+                {nutritionFields.map(({ name, label }) => (
+                  <NutritionInput key={name} name={name} label={label}
+                    value={form[name]} onChange={handleChange} />
+                ))}
+              </fieldset>
               <div className="actions">
                 <button type="submit" className="btn-primary">
                   {editingId ? "Shrani spremembe" : "Dodaj recept"}
