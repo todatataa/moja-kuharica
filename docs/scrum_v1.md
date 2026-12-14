@@ -83,6 +83,57 @@ Samodejni izračun hranilnih vrednosti na podlagi sestavin ni del te implementac
 
 **Then:** Zaledje zavrne zahtevo s statusom HTTP 403, obstoječi podatki pa ostanejo nespremenjeni.
 
+## 4. Razdelitev na manjše naloge
+
+Zgodbo US-7 smo razdelili na devet nalog. Pri vsaki nalogi smo določili, kako bomo preverili rezultat.
+
+| Naloga | Pričakovani rezultat | Sprejemni kriteriji |
+|---|---|---|
+| US-7.1 | Recept lahko hrani štiri neobvezne hranilne vrednosti na porcijo. | AC-1, AC-4 |
+| US-7.2 | Zaledje pri dodajanju in urejanju zavrne negativne vrednosti s statusom HTTP 400. | AC-3 |
+| US-7.3 | Enotni testi preverijo ustvarjanje in urejanje recepta, negativne vrednosti, ničle in manjkajoče podatke. | AC-1, AC-3, AC-4, AC-5 |
+| US-7.4 | Avtor lahko vnese vse štiri vrednosti in jih ob urejanju ponovno vidi. | AC-1, AC-5 |
+| US-7.5 | Obrazec označi neveljavno polje in po popravku omogoči shranjevanje. | AC-3 |
+| US-7.6 | Obrazec pošlje podatke z zahtevama POST in PUT ter razlikuje med ničlo in praznim poljem. | AC-1, AC-5 |
+| US-7.7 | Uporabnik v podrobnostih recepta vidi hranilne vrednosti na porcijo. | AC-2, AC-5 |
+| US-7.8 | Prikaz vključuje enote kcal in g. Če podatkov ni, se izpiše »Hranilni podatki niso na voljo«. | AC-2, AC-4 |
+| US-7.9 | Skupno preverjanje zajema vnos, shranjevanje, urejanje in prikaz. Postopek uporabe je dokumentiran. | AC-1–AC-6 |
+
+## 5. Planning Poker – postopek in ocene
+
+Vsak član je ocenil zahtevnost vseh devetih nalog v točkah (SP). Po primerjavi individualnih ocen smo se dogovorili o končni oceni za vsako nalogo.
+
+| Naloga | Ivan Todić | Janja Đokić | Branka Jelača | Končna ocena (SP) |
+|---|---:|---:|---:|---:|
+| US-7.1 | 2 | 2 | 2 | 2 |
+| US-7.2 | 2 | 1 | 2 | 2 |
+| US-7.3 | 3 | 3 | 3 | 3 |
+| US-7.4 | 3 | 3 | 3 | 3 |
+| US-7.5 | 2 | 1 | 2 | 2 |
+| US-7.6 | 3 | 3 | 3 | 3 |
+| US-7.7 | 2 | 2 | 1 | 2 |
+| US-7.8 | 1 | 2 | 3 | 2 |
+| US-7.9 | 3 | 3 | 3 | 3 |
+| **Skupaj (SP)** | 21 | 20 | 22 | **22** |
+
+Pri petih nalogah smo vsi trije podali enako oceno. Pri US-7.2, US-7.5, US-7.7 in US-7.8 so se začetne ocene razlikovale. Za vsako od teh štirih nalog smo se dogovorili za 2 SP. Skupna ocena vseh devetih nalog je **22 SP**.
+
+## 6. GitHub Issues in povezave
+
+Krovna uporabniška zgodba je [US-7 – Hranilna vrednost receptov (#23)](https://github.com/todatataa/moja-kuharica/issues/23).
+
+| Naloga | GitHub Issue | Odgovorna oseba | SP |
+|---|---|---|---|
+| US-7.1 – Podatkovni model | [#24](https://github.com/todatataa/moja-kuharica/issues/24) | Janja Đokić | 2 |
+| US-7.2 – Validacija na zaledju | [#25](https://github.com/todatataa/moja-kuharica/issues/25) | Janja Đokić | 2 |
+| US-7.3 – Enotni testi | [#26](https://github.com/todatataa/moja-kuharica/issues/26) | Janja Đokić | 3 |
+| US-7.4 – Obrazec za vnos in urejanje | [#27](https://github.com/todatataa/moja-kuharica/issues/27) | Ivan Todić | 3 |
+| US-7.5 – Preverjanje vnosa in prikaz napak | [#28](https://github.com/todatataa/moja-kuharica/issues/28) | Ivan Todić | 2 |
+| US-7.6 – Povezava obrazca z REST API-jem | [#29](https://github.com/todatataa/moja-kuharica/issues/29) | Ivan Todić | 3 |
+| US-7.7 – Prikaz hranilnih vrednosti pri receptu | [#31](https://github.com/todatataa/moja-kuharica/issues/31) | Branka Jelača | 2 |
+| US-7.8 – Prikaz manjkajočih podatkov in enot | [#32](https://github.com/todatataa/moja-kuharica/issues/32) | Branka Jelača | 2 |
+| US-7.9 – Integracijsko preverjanje in dokumentacija uporabe | [#33](https://github.com/todatataa/moja-kuharica/issues/33) | Branka Jelača | 3 |
+
 ## 7. Podrobnosti implementacije – zaledje
 
 **Odgovorna članica:** Janja Đokić
@@ -160,3 +211,27 @@ Na zaledju je bila implementirana podpora za hranilne vrednosti receptov, vklju�
 Pripravljeni so bili tudi enotni testi za pozitivne in negativne scenarije.
 
 Za celovito preverjanje uporabniške zgodbe je potrebna še povezava z obličjem in preverjanje shranjevanja podatkov v podatkovno bazo.
+
+## 8. Podrobnosti implementacije – obličje
+
+### 8.1 Vnos in urejanje hranilnih vrednosti
+
+**Odgovorni član:** Ivan Todić
+
+Pri nalogi [US-7.4](https://github.com/todatataa/moja-kuharica/issues/27) sem v `frontend/src/App.jsx` razširil obrazec za dodajanje in urejanje receptov. Komponenta `NutritionInput` prikaže posamezno neobvezno polje z mersko enoto. Uporabnik vnese kalorije (kcal), beljakovine (g), ogljikove hidrate (g) in maščobe (g) na porcijo. Funkcija `startEdit` naloži shranjene vrednosti. Če podatek manjka, polje ostane prazno, vnesena ničla pa se ohrani.
+
+Pri nalogi [US-7.5](https://github.com/todatataa/moja-kuharica/issues/28) sem preverjanje vnosa uskladil z natančnostjo stolpcev v podatkovni bazi. Dovoljene so vrednosti od 0 do 99 999 999,99 z največ dvema decimalnima mestoma. Brskalnik prepreči oddajo neveljavnega obrazca. Ob polju se prikaže pojasnilo v slovenščini, ki po popravku izgine. Videz polj in napak je določen v `frontend/src/App.css`.
+
+Pri nalogi [US-7.6](https://github.com/todatataa/moja-kuharica/issues/29) sem prilagodil funkcijo `handleSubmit`. Za nov recept pošlje zahtevo `POST /api/recipes`, za spremembo pa `PUT /api/recipes/{id}`. V telesu zahteve so vrednosti `calories`, `protein`, `carbohydrates` in `fat` zapisane kot števila ali `null`. Tako lahko avtor obstoječi podatek odstrani tako, da izprazni polje. Ob odgovoru HTTP 400 obrazec ohrani vnos in prikaže sporočilo zaledja.
+
+## 9. Spremljanje napredka Scrum
+
+Na [tabli Moja kuharica – Scrum Sprint 1 (US-7)](https://github.com/users/todatataa/projects/1/views/1) so naloge razvrščene v stolpce **Todo**, **In Progress** in **Done**. Član skupine ob začetku dela premakne svojo nalogo v **In Progress**, po preverjanju rezultata pa v **Done**.
+
+| Datum | Napredek |
+|---|---|
+| 14. 12. 2026 | Ob vzpostavitvi table so bile v stolpcu Todo krovna zgodba #23 in naloge zaledja #24–#26. |
+| 14. 12. 2026 | Ivan je zgodbi #23 dodal podnaloge #27–#29. Na tabli je bilo tako sedem kartic, od tega šest podnalog. |
+| 14. 12. 2026 | Ivan je pri receptu »jaja« preveril, da se po osvežitvi strani vrednosti ponovno naložijo, da obrazec zavrne negativno vrednost in da se sprememba kalorij shrani. |
+| 14. 12. 2026 | Ivan je z zahtevkom za združitev [#30](https://github.com/todatataa/moja-kuharica/pull/30) združil spremembe za US-7.4, US-7.5 in US-7.6. |
+| 14. 12. 2026 | Branka je zgodbi [#23](https://github.com/todatataa/moja-kuharica/issues/23) dodala podnaloge #31–#33. Ob pregledu je bilo zaključenih šest od devetih podnalog. |
