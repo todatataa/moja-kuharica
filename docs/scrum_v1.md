@@ -89,8 +89,6 @@ Samodejni izračun hranilnih vrednosti na podlagi sestavin ni del te implementac
 
 Predmet ocenjevanja je specifikacija US-7. Pri presoji primerjamo opis zgodbe in AC-1–AC-6 z nalogami iz 4. poglavja ter povezavami na GitHub v 6. poglavju. Ocene zahtevnosti iz poglavja 5 se nanašajo na obseg dela in se pri ocenjevanju kakovosti specifikacije ne uporabljajo.
 
-Ocene v preglednicah so individualne. Skupina jih pred oddajo pregleda in uskladi.
-
 **Lestvica**
 
 1 – sploh se ne strinjam · 2 – ne strinjam se · 3 – niti se strinjam niti se ne strinjam · 4 – strinjam se · 5 – popolnoma se strinjam
