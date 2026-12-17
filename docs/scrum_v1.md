@@ -341,4 +341,3 @@ Preizkus v brskalniku je potekal 14. 12. 2026 z lokalno aplikacijo React, zaledj
 
 Pri zgodbi US-7 je bilo uspešno preverjenih vseh šest sprejemnih kriterijev. Uspeli so trije testi prikaza, pet enotnih testov zaledja, en integracijski test in gradnja obličja. Preizkus v brskalniku je potrdil, da obrazec, shranjevanje in prikaz delujejo skupaj ter da uporabnik lahko loči manjkajoč podatek od ničelne vrednosti.
 
-Pri dopolnitvi specifikacije predlagam, da se v AC-4 posebej zapiše tudi primer delnega vnosa iz AC-5. Pred oddajo dokumentacije mora skupina v poglavju 3 še uskladiti ročne ocene in utemeljitve.
