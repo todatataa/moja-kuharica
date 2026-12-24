@@ -8,6 +8,9 @@ import RecipeComments from "./RecipeComments";
 import RecipeRating, { RatingSummary } from "./RecipeRating";
 import RecipeNutrition from "./RecipeNutrition";
 import RecipeSuggestions from "./RecipeSuggestions";
+import RecipeIngredientsEditor from "./RecipeIngredientsEditor";
+import RecipePortions from "./RecipePortions";
+import { ingredientText, parseIngredient, validServings } from "./portionIngredients";
 
 const PAGE_SIZE = 5;
 
@@ -60,6 +63,9 @@ const emptyForm = {
   protein: "",
   carbohydrates: "",
   fat: "",
+  baseServings: "2",
+  ingredientDetails: [{ name: "", quantity: "", unit: "" }],
+  structured: true,
 };
 
 export default function App() { //nova stanja
@@ -308,7 +314,21 @@ export default function App() { //nova stanja
   // CREATE + UPDATE
   const handleSubmit = async (e) => {
     e.preventDefault();
-    const body = { ...form, preparationTimeMinutes: Number(form.preparationTimeMinutes) || 0 };
+    const { structured, ingredientDetails, baseServings, ...fields } = form;
+    if (structured && !validServings(baseServings)) {
+      say("Število porcij mora biti celo število, večje od 0.", true);
+      return;
+    }
+    const body = { ...fields, preparationTimeMinutes: Number(form.preparationTimeMinutes) || 0 };
+    if (structured) {
+      const items = ingredientDetails.filter(item => item.name.trim());
+      body.ingredients = items.map(ingredientText).join(", ");
+      body.baseServings = Number(baseServings);
+      body.ingredientDetails = items.map(item => ({
+        name: item.name.trim(), unit: item.unit.trim(),
+        quantity: item.quantity === "" ? null : Number(item.quantity),
+      }));
+    }
     // Prazno polje pomeni manjkajoč podatek, tudi pri brisanju obstoječe vrednosti.
     for (const { name } of nutritionFields) {
       body[name] = form[name] === "" ? null : Number(form[name]);
@@ -379,6 +399,11 @@ export default function App() { //nova stanja
       protein: r.protein ?? "",
       carbohydrates: r.carbohydrates ?? "",
       fat: r.fat ?? "",
+      baseServings: r.baseServings ?? "",
+      ingredientDetails: Array.isArray(r.ingredientDetails) ? r.ingredientDetails.map(item => ({
+        name: item.name ?? "", unit: item.unit ?? "", quantity: item.quantity ?? "",
+      })) : (r.ingredients || "").split(",").filter(s => s.trim()).map(parseIngredient),
+      structured: validServings(r.baseServings),
     });
     say("");
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -408,8 +433,6 @@ export default function App() { //nova stanja
       say("Recepta ni bilo mogoče izbrisati.", true);
     }
   };
-
-  const splitList = (text) => (text || "").split(",").map((s) => s.trim()).filter(Boolean);
 
 
   // Izbira med vsemi recepti, priljubljenimi recepti in svojimi recepti
@@ -451,10 +474,28 @@ export default function App() { //nova stanja
                 Kratek opis
                 <input name="description" value={form.description} onChange={handleChange} placeholder="npr. Klasične palačinke za zajtrk" />
               </label>
-              <label>
-                Sestavine
-                <textarea name="ingredients" value={form.ingredients} onChange={handleChange} placeholder="200 g moke, 2 jajci, 300 ml mleka" />
+              <label className="portion-toggle">
+                <input type="checkbox" checked={form.structured} onChange={event => {
+                  const structured = event.target.checked;
+                  setForm(current => ({
+                    ...current, structured,
+                    ingredients: structured ? current.ingredients : current.ingredientDetails.map(ingredientText).join(", "),
+                    ingredientDetails: structured && current.ingredients
+                      ? current.ingredients.split(",").filter(s => s.trim()).map(parseIngredient)
+                      : current.ingredientDetails,
+                  }));
+                }} />
+                Vnos porcij in količin
               </label>
+              {form.structured ? (
+                <RecipeIngredientsEditor base={form.baseServings} ingredients={form.ingredientDetails}
+                  onBaseChange={baseServings => setForm(current => ({ ...current, baseServings }))}
+                  onChange={ingredientDetails => setForm(current => ({ ...current, ingredientDetails }))} />
+              ) : (
+                <label>Sestavine
+                  <textarea name="ingredients" value={form.ingredients} onChange={handleChange} placeholder="200 g moke, 2 jajci, 300 ml mleka" />
+                </label>
+              )}
               <label>
                 Navodila
                 <textarea name="instructions" value={form.instructions} onChange={handleChange} placeholder="Zmešaj sestavine in speci na ponvi." />
@@ -680,14 +721,7 @@ export default function App() { //nova stanja
                       {openId === r.id && detail?.id === r.id && (
                         <>
                           <div className="detail">
-                            <div>
-                              <h4>Sestavine</h4>
-                              <ul>
-                                {splitList(detail.ingredients).map((s, i) => (
-                                  <li key={i}>{s}</li>
-                                ))}
-                              </ul>
-                            </div>
+                            <RecipePortions key={detail.id} recipe={detail} />
                             <div>
                               <h4>Navodila</h4>
                               <p>{detail.instructions}</p>

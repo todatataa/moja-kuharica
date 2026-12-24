@@ -163,6 +163,14 @@ Uporabniško zgodbo smo razdelili na manjše naloge, ki jih vodimo kot GitHub Su
 
 ## 3. Razdelitev nalog – Janja Đokić
 
+### Vloge v skupini
+
+| Član | Vloga |
+|---|---|
+| Janja Đokić | Product Owner – zahteve, sprejemni kriteriji in servis za preračunavanje. |
+| Ivan Todić | Scrum Master – razdelitev nalog, Planning Poker, spremljanje table ter REST povezava in integracijski testi. |
+| Branka Jelača | Razvojna članica – obrazec, izbira porcij, prikaz količin, frontend testi in dokumentacija obličja. |
+
 Glavna uporabniška zgodba je evidentirana kot [Issue #40](https://github.com/todatataa/moja-kuharica/issues/40).
 
 Za implementacijo zaledne logike smo pripravili tri podnaloge.
@@ -374,3 +382,35 @@ Razvojna naloga je povezana z uporabniško zgodbo US-9 in naslednjimi GitHub Iss
 - [#43 – Enotni testi preračunavanja količin](https://github.com/todatataa/moja-kuharica/issues/43)
 
 Po preverjanju delovanja bomo implementacijo in dokumentacijo shranili v Git ter povezali ustrezne commite z GitHub Issues.
+
+## 9. Obličje – Branka Jelača
+
+| Naloga | Vsebina | Prioriteta | GitHub Issue |
+|---|---|---|---|
+| US-9.7 | Obrazec za osnovne porcije in sestavine | Visoka | [#49](https://github.com/todatataa/moja-kuharica/issues/49) |
+| US-9.8 | Izbira porcij in prikaz preračunanih količin | Visoka | [#50](https://github.com/todatataa/moja-kuharica/issues/50) |
+| US-9.9 | Frontend testi in dokumentacija | Visoka | [#51](https://github.com/todatataa/moja-kuharica/issues/51) |
+
+### 9.1 Obrazec
+
+`RecipeIngredientsEditor.jsx` omogoča vnos osnovnega števila porcij ter naziva, količine in enote sestavine. Sestavine lahko dodajamo in odstranjujemo. Obrazec preverja pozitivno celo število porcij in nenegativne količine. Uporabnik lahko izbere tudi besedilni vnos za starejše recepte.
+
+`App.jsx` pripravi polja `baseServings` in `ingredientDetails` ter besedilni zapis `ingredients` za obstoječi obrazec. Strukturirani podatki zahtevajo podporo v modelu in REST API-ju za shranjevanje in ponovno branje. Trenutni model Recipe teh polj še ne vsebuje.
+
+### 9.2 Prikaz
+
+`RecipePortionSelector.jsx` omogoča vnos, povečanje in zmanjšanje porcij ter vrnitev na osnovno število. `ScaledIngredients.jsx` prikazuje količine z nazivi in enotami. `RecipePortions.jsx` poveže prikaz s podrobnostmi recepta. Če osnovno število porcij manjka, se sestavine prikažejo brez izbire porcij.
+
+`portionIngredients.js` pripravi lokalni predogled po formuli osnovna količina × novo število porcij / osnovno število porcij. Predogled uporablja največ dve decimalni mesti. Končna povezava z REST izračunom uporablja pogodbo, ki jo določi Ivanov kontroler. Izračun v zaledju uporablja BigDecimal in HALF_UP.
+
+`App.css` določa prilagodljivo postavitev vnosnih vrstic, izbire porcij in opozoril. Uporabljeni so React, JavaScript in CSS.
+
+### 9.3 Testi
+
+V mapi `frontend` izvedemo `node --test test/RecipePortions.test.js`. Pet testov preverja povečanje, zmanjšanje, enako število porcij, decimalne in ničelne količine, neveljavne porcije, prikaz enot ter stare recepte. Vseh pet testov in gradnja `npm run build` so uspeli.
+
+Preizkus celotne povezave z REST API-jem, shranjevanja strukturiranih sestavin in obravnave napake API-ja je ločen integracijski preizkus. Za to so potrebni Ivanov endpoint, dogovor o podatkovnih poljih in podpora shranjevanja v zaledju.
+
+### 9.4 Demonstracija
+
+Primer za 2 porciji vsebuje 200 g moke in 300 ml mleka. Pri 4 porcijah je predviden prikaz 400 g in 600 ml. Pri vrnitvi na 2 porciji se prikažeta osnovni količini. Vnos 0 porcij prikaže opozorilo.

@@ -129,8 +129,8 @@ Uporabniško zgodbo bomo razdelili na manjše naloge, ki jih bomo vodili kot Git
 | Član | Vloga in odgovornost |
 |---|---|
 | Janja Đokić | Product Owner – priprava zgodbe US-8 in sprejemnih kriterijev, pregled skladnosti z zahtevo stranke. Razvoj storitve za predloge. |
-| Branka Jelača | Scrum Master – organizacija razdelitve zgodbe na naloge, vodenje Planning Pokerja, spremljanje table in usklajevanje napredka. Razvoj obličja. |
-| Ivan Todić | Razvojni član – REST kontroler, povezava z API-jem, integracijski testi in tehnična dokumentacija API-ja. |
+| Branka Jelača | Razvojna članica – obrazec, prikaz predlogov, testi obličja in dokumentacija obličja. |
+| Ivan Todić | Scrum Master – organizacija razdelitve zgodbe na naloge, vodenje Planning Pokerja, spremljanje table in usklajevanje napredka. Razvoj REST kontrolerja, povezave z API-jem in integracijskih testov. |
 
 ### Razdelitev zgodbe
 
@@ -189,7 +189,7 @@ Predvideni statusi nalog so:
 
 Vsak član je odgovoren za posodabljanje statusa svojih nalog.
 
-Scrum Master spremlja povezave podnalog z zgodbo #36, odgovorne osebe in statuse. Člani premikajo naloge med Todo, In Progress in Done glede na napredek. Branka spremlja napredek skupine in beleži pomembne spremembe v poročilu.
+Scrum Master Ivan spremlja povezave podnalog z zgodbo #36, odgovorne osebe in statuse. Člani premikajo naloge med Todo, In Progress in Done glede na napredek. Ivan spremlja napredek skupine in beleži pomembne spremembe v poročilu.
 
 Ob pregledu podnalog #36 so bile #37–#39 zaključene, #45–#47 pa v izvajanju.
 
