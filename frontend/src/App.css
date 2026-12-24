@@ -181,3 +181,15 @@ button:focus-visible { outline: 2px solid var(--basil); outline-offset: 2px; }
 .suggestions-results ul { padding-left: 20px; }
 .suggestions-results li { margin: 8px 0; }
 .suggestions [role="alert"] { color: var(--danger); }
+.portion-editor, .portion-selector { display: grid; gap: 10px; }
+.portion-editor { border: 1px solid var(--line); border-radius: 8px; padding: 12px; }
+.ingredient-row { display: grid; grid-template-columns: 2fr 1fr 1fr auto; gap: 8px; align-items: end; }
+.ingredient-row label, .portion-editor label, .portion-selector label { margin: 0; }
+.portion-toggle { display: flex; align-items: center; gap: 8px; }
+.portion-toggle input { width: auto; }
+.portion-selector { margin-bottom: 12px; }
+.portion-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.portion-selector p, .portion-editor p { margin: 0; }
+.portion-selector [role="alert"], .portion-editor [role="alert"] { color: var(--danger); }
+.recipe-portions { min-width: 0; }
+@media (max-width: 620px) { .ingredient-row { grid-template-columns: 1fr 1fr; } }
