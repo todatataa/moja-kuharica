@@ -25,6 +25,10 @@ class RecipeNutritionIntegrationTest {
     @Autowired PasswordEncoder encoder;
     @Autowired EntityManager db;
 
+    // Integracijski test za preverjanje shranjevanja in urejanja
+    // hranilnih vrednosti receptov, validacije negativnih vrednosti
+    // ter preprečevanja nepooblaščenega urejanja.
+
     private MockHttpSession login() throws Exception {
         String name = "test-" + UUID.randomUUID();
         AppUser user = new AppUser();

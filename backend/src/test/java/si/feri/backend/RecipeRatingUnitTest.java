@@ -41,6 +41,8 @@ class RecipeRatingUnitTest {
         controller = new RecipeController(recipes, users, ratings, entityManager);
     }
 
+    // test oznaci metodi
+    //  @BeforeEach pred vsakim testom zažene metodo setUp()
     // Najnižja dovoljena ocena se posreduje repozitoriju brez spremembe.
     @Test
     void acceptsMinimumRating() {
