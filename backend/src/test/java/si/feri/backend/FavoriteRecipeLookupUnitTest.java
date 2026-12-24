@@ -34,7 +34,7 @@ class FavoriteRecipeLookupUnitTest {
         controller = new FavoriteRecipeController(service, users);
     }
 
-    // Repozitorij ima priljubljene recepte za dva uporabnika, zahteva pa pripada samo prvemu.
+    // Repozitorij ima priljubljene recepte za dva uporabnika, zahteva pa pripada samo prvemu
     @Test
     void returnsOnlyFavoritesOfTheAuthenticatedUser() {
         Recipe ownRecipe = new Recipe();
@@ -48,7 +48,7 @@ class FavoriteRecipeLookupUnitTest {
         verifyNoMoreInteractions(favorites);
     }
 
-    // Prazen rezultat poizvedbe se vrne kot prazen seznam.
+    // Prazen rezultat poizvedbe se vrne kot prazen seznam
     @Test
     void returnsEmptyListWhenUserHasNoFavorites() {
         when(favorites.findAllByUser_Id(USER_ID)).thenReturn(List.of());

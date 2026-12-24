@@ -4,6 +4,9 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { createServer } from "vite";
 
+// Testi za preverjanje pravilnega prikaza hranilnih vrednosti,
+// merskih enot ter obravnave manjkajočih in ničelnih vrednosti.
+
 const vite = await createServer({
   server: { middlewareMode: true, hmr: false, watch: null },
   optimizeDeps: { noDiscovery: true },

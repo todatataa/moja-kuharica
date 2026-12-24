@@ -1,3 +1,6 @@
+// Komponenta za prikaz hranilnih vrednosti recepta na eno porcijo.
+// Upošteva manjkajoče podatke in slovenski zapis decimalnih števil.
+
 const nutrients = [
   ["calories", "Kalorije", "kcal"],
   ["protein", "Beljakovine", "g"],
