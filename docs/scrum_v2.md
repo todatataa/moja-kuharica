@@ -51,7 +51,7 @@ Kot uporabnik želim vnesti sestavine, ki jih imam trenutno doma, in prejeti pre
 
 **GitHub Issue:** [#36 – US-8: Predlaganje receptov](https://github.com/todatataa/moja-kuharica/issues/36)
 
-**Ocena zahtevnosti:** Določena bo z metodo Planning Poker.
+**Ocena zahtevnosti:** ocene po nalogah so v poglavju 3.1.
 
 ### 2.2 Sprejemni kriteriji
 
@@ -124,6 +124,30 @@ Uporabniško zgodbo bomo razdelili na manjše naloge, ki jih bomo vodili kot Git
 
 ## 3. Organizacija dela po metodi Scrum
 
+### Vloge v skupini
+
+| Član | Vloga in odgovornost |
+|---|---|
+| Janja Đokić | Product Owner – priprava zgodbe US-8 in sprejemnih kriterijev, pregled skladnosti z zahtevo stranke. Razvoj storitve za predloge. |
+| Branka Jelača | Scrum Master – organizacija razdelitve zgodbe na naloge, vodenje Planning Pokerja, spremljanje table in usklajevanje napredka. Razvoj obličja. |
+| Ivan Todić | Razvojni član – REST kontroler, povezava z API-jem, integracijski testi in tehnična dokumentacija API-ja. |
+
+### Razdelitev zgodbe
+
+Za izvedbo US-8 smo predvideli devet nalog. Razdelitev omogoča ločeno spremljanje zaledja, povezave API in obličja.
+
+| Naloga | Odgovorni član | Vsebina | Issue |
+|---|---|---|---|
+| US-8.1 | Janja | Normalizacija sestavin | [#37](https://github.com/todatataa/moja-kuharica/issues/37) |
+| US-8.2 | Janja | Algoritem predlaganja | [#38](https://github.com/todatataa/moja-kuharica/issues/38) |
+| US-8.3 | Janja | Enotni testi | [#39](https://github.com/todatataa/moja-kuharica/issues/39) |
+| US-8.4 | Ivan | REST kontroler | — |
+| US-8.5 | Ivan | Povezava z Janjino storitvijo | — |
+| US-8.6 | Ivan | API-pomožnik in integracijski testi | — |
+| US-8.7 | Branka | Obrazec za sestavine | [#45](https://github.com/todatataa/moja-kuharica/issues/45) |
+| US-8.8 | Branka | Prikaz predlogov | [#46](https://github.com/todatataa/moja-kuharica/issues/46) |
+| US-8.9 | Branka | Preverjanje in dokumentacija obličja | [#47](https://github.com/todatataa/moja-kuharica/issues/47) |
+
 ### 3.1 Načrtovanje in ocenjevanje
 
 Pri razvoju funkcionalnosti uporabljamo agilni pristop Scrum.
@@ -132,11 +156,26 @@ Zahteve stranke smo zapisali kot uporabniško zgodbo US-8, ki smo ji določili s
 
 Uporabniško zgodbo razdelimo na manjše naloge, ki jih vodimo kot GitHub Issues.
 
-Zahtevnost nalog bomo ocenili z metodo **Planning Poker** in Fibonacci-jevo lestvico (1, 2, 3, 5, 8).
+Za načrtovanje uporabljamo metodo **Planning Poker** in Fibonacci-jevo lestvico (1, 2, 3, 5, 8).
 
-Pri ocenjevanju sodelujejo vsi člani razvojne skupine.
+Scrum Master pripravi seznam nalog za ocenjevanje vseh članov. Pri Planning Pokerju člani primerjajo ocene in razložijo razlike. Spodnja tabela vsebuje delovne ocene zahtevnosti in prioritete.
 
-**Rezultati Planning Pokerja:** Dopolnimo po skupinskem ocenjevanju.
+| Naloga | Predlog (SP) | Predlagana prioriteta | Razlog |
+|---|---:|---|---|
+| US-8.1 | 2 | Visoka | Normalizacija besedila, presledkov in praznih vrednosti. |
+| US-8.2 | 5 | Visoka | Primerjava sestavin in filtriranje receptov prek repozitorija. |
+| US-8.3 | 3 | Visoka | Več testnih primerov za ujemanje in prazne podatke. |
+| US-8.4 | 3 | Visoka | Priprava REST kontrolerja in odgovora JSON. |
+| US-8.5 | 2 | Visoka | Povezava kontrolerja z obstoječo storitvijo. |
+| US-8.6 | 3 | Visoka | API-pomožnik in preverjanje uspešnega ter praznega odgovora. |
+| US-8.7 | 2 | Visoka | Obrazec z vnosom sestavin in preprečevanjem praznega vnosa. |
+| US-8.8 | 3 | Visoka | Prikaz rezultatov, podrobnosti in praznega seznama. |
+| US-8.9 | 5 | Visoka | Testi, uskladitev z API-jem, dokumentacija in skupno preverjanje. |
+| **Skupaj** | **28** | | |
+
+Ocene izražajo relativno zahtevnost nalog na lestvici 1, 2, 3, 5, 8.
+
+**Ocene zahtevnosti:** tabela zgoraj.
 
 ### 3.2 Spremljanje napredka
 
@@ -149,6 +188,10 @@ Predvideni statusi nalog so:
 - **Done** – naloga je zaključena in preverjena.
 
 Vsak član je odgovoren za posodabljanje statusa svojih nalog.
+
+Scrum Master spremlja povezave podnalog z zgodbo #36, odgovorne osebe in statuse. Člani premikajo naloge med Todo, In Progress in Done glede na napredek. Branka spremlja napredek skupine in beleži pomembne spremembe v poročilu.
+
+Ob pregledu podnalog #36 so bile #37–#39 zaključene, #45–#47 pa v izvajanju.
 
 ## 4. Razdelitev nalog – Janja Đokić
 
@@ -164,7 +207,7 @@ Za razvoj zaledne logike smo pripravili tri podnaloge.
 
 **Odgovorna članica:** Janja Đokić
 
-**Ocene zahtevnosti:** Dopolnimo po Planning Pokerju.
+**Ocene zahtevnosti:** glej poglavje 3.1.
 
 ## 5. Implementacija zaledja – predlaganje receptov
 
@@ -259,7 +302,7 @@ Teste zaženemo v mapi `backend` z ukazom:
 
 `./mvnw -Dtest=RecipeSuggestionServiceTest test`
 
-**Rezultat izvajanja testov:** Dopolnimo po preverjanju izpisa Maven.
+**Rezultat izvajanja testov:** 7 uspešnih testov, 0 napak.
 
 **Povezana naloga:** [US-8.3 – Enotni testi](https://github.com/todatataa/moja-kuharica/issues/39)
 
@@ -296,3 +339,55 @@ Razvita sta bila naslednja razreda:
 - `RecipeSuggestionServiceTest.java`
 
 Implementacija je povezana z uporabniško zgodbo US-8 in nalogami #37, #38 ter #39.
+
+## 6. Implementacija obličja – Branka Jelača
+
+| Naloga | Vsebina | GitHub Issue | Predlagana prioriteta |
+|---|---|---|---|
+| US-8.7 | Obrazec za vnos razpoložljivih sestavin | [#45](https://github.com/todatataa/moja-kuharica/issues/45) | Visoka |
+| US-8.8 | Prikaz predlogov, praznega rezultata in podrobnosti | [#46](https://github.com/todatataa/moja-kuharica/issues/46) | Visoka |
+| US-8.9 | Preverjanje in dokumentacija obličja | [#47](https://github.com/todatataa/moja-kuharica/issues/47) | Visoka |
+
+Komponenta `RecipeSuggestionsForm.jsx` sprejme sestavine, ločene z vejicami. Prazen vnos onemogoči iskanje. `RecipeSuggestions.jsx` upravlja nalaganje in napake. Povezava z zaledjem uporablja Ivanov kontroler in modul `suggestionsApi.js`.
+
+`RecipeSuggestionsResults.jsx` izpiše naslove predlaganih receptov. Gumb Poglej pridobi podrobnosti recepta in prikaže sestavine ter navodila. Pri praznem seznamu se prikaže obvestilo. Komponenta je vključena v `App.jsx`, videz pa je urejen v `App.css`.
+
+Uporabljeni so React, JavaScript, CSS, Spring Boot in REST. Primerjava sestavin uporablja nazive, ločene z vejicami. Količine in sopomenke niso vključene v obseg te različice.
+
+## 7. Preverjanje obličja
+
+| Preverjanje | Rezultat | Način |
+|---|---|---|
+| Vnos sestavin | Uspešno | Test izrisa obrazca in namiga za vnos. |
+| Prikaz predloga | Uspešno | Test preveri naslov recepta in gumb Poglej. |
+| Prazen rezultat | Uspešno | Test preveri obvestilo o odsotnosti ustreznih receptov. |
+| Nalaganje | Uspešno | Test preveri prikaz stanja nalaganja. |
+| Napaka | Uspešno | Test preveri prikaz opozorila pri podani napaki. |
+| Gradnja obličja | Uspešno | `npm run build` |
+| Povezava z API-jem | Ločen del | Klic uporablja modul `suggestionsApi.js`. |
+| Napaka API-ja in podrobnosti | Prikaz pripravljen | Test preverja prikaz opozorila pri podani napaki. |
+
+Ukaz `node --test test/RecipeSuggestions.test.js` v mapi `frontend` preverja obrazec, prikaz naslova in gumba ter prazen rezultat.
+
+Za demonstracijo zaženite PostgreSQL, zaledje in obličje. Vnesite nazive sestavin, kot so zapisani v receptih, kliknite **Poišči recepte** in nato **Poglej**. Preverite tudi vnos, za katerega ni ustreznega recepta.
+
+## 8. Zaključek in spremljanje
+
+### 8.1 Navodila za demonstracijo
+
+1. Zaženite bazo, zaledje in obličje po navodilih v README.
+2. Pripravite recept z nekaj sestavinami, ločenimi z vejicami.
+3. V razdelku Predlogi receptov vnesite iste nazive in kliknite **Poišči recepte**.
+4. Preverite, da se prikaže ustrezen recept. Z gumbom **Poglej** odprite sestavine in navodila.
+5. Vnesite naziv, ki ga ni v nobenem receptu, ter preverite obvestilo o praznem rezultatu.
+6. Preverite tudi velike črke, odvečne presledke in prazen vnos.
+
+### 8.2 Naloge za spremljanje
+
+Za US-8.7, US-8.8 in US-8.9 je odgovorna Branka Jelača. Ob začetku dela se naloge premaknejo v **In Progress**, po preverjanju v **Done**. Naloge #45–#47 so podnaloge glavne zgodbe [US-8 #36](https://github.com/todatataa/moja-kuharica/issues/36).
+
+Za Planning Poker uporabite lestvico 1, 2, 3, 5, 8. Vsak član poda oceno, skupina primerja razlike in določi končno oceno. Prioritete nalog so navedene v poglavju 3.1.
+
+### 8.3 Zaključek
+
+Obrazec in prikaz sta pripravljena. Vseh sedem testov RecipeSuggestionServiceTest in pet testov obličja je uspelo. Gradnja obličja je uspela. Povezava z Ivanovim kontrolerjem v tem preizkusu ni bila vključena.

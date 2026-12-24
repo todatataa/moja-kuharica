@@ -7,6 +7,7 @@ import ShoppingLists from "./ShoppingLists";
 import RecipeComments from "./RecipeComments";
 import RecipeRating, { RatingSummary } from "./RecipeRating";
 import RecipeNutrition from "./RecipeNutrition";
+import RecipeSuggestions from "./RecipeSuggestions";
 
 const PAGE_SIZE = 5;
 
@@ -490,6 +491,7 @@ export default function App() { //nova stanja
         <section>
 
 
+          <RecipeSuggestions />
           <div className="row-actions">
             <button
                 type="button"
