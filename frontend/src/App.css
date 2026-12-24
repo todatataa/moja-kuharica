@@ -174,3 +174,10 @@ button:focus-visible { outline: 2px solid var(--basil); outline-offset: 2px; }
 .userbar strong { color: var(--ink); }
 .auth-switch { margin: 16px 0 0; font-size: 0.9rem; color: var(--muted); }
 .btn-primary:disabled { opacity: 0.6; cursor: default; }
+.suggestions { margin-bottom: 24px; padding: 18px; border: 1px solid var(--line); border-radius: 12px; }
+.suggestions h2 { margin: 0 0 12px; }
+.suggestions-form label { display: grid; gap: 6px; }
+.suggestions-form .hint { margin: 8px 0 12px; color: var(--muted); }
+.suggestions-results ul { padding-left: 20px; }
+.suggestions-results li { margin: 8px 0; }
+.suggestions [role="alert"] { color: var(--danger); }
