@@ -4,13 +4,13 @@
 
 ### 1.1 Prilagajanje količin sestavin glede na število porcij
 
-V okviru tretje Scrum naloge bomo aplikacijo **Moja kuharica** nadgradili s funkcionalnostjo samodejnega preračunavanja količin sestavin glede na želeno število porcij.
+V okviru tretje Scrum naloge smo aplikacijo **Moja kuharica** nadgradili s funkcionalnostjo samodejnega preračunavanja količin sestavin glede na želeno število porcij.
 
-Uporabnik bo lahko pri posameznem receptu spremenil število porcij, aplikacija pa bo samodejno preračunala količine sestavin glede na osnovno število porcij recepta.
+Uporabnik pri posameznem receptu spremeni število porcij, aplikacija pa samodejno preračuna količine sestavin glede na osnovno število porcij recepta.
 
 **Glavni cilj funkcionalnosti** je uporabniku omogočiti enostavno prilagajanje receptov različnemu številu oseb, ne da bi moral količine sestavin izračunavati ročno.
 
-### 1.2 Predvideno delovanje
+### 1.2 Delovanje
 
 1. Uporabnik odpre recept.
 2. Aplikacija prikaže osnovno število porcij in količine sestavin.
@@ -39,7 +39,7 @@ Recept za 2 porciji vsebuje:
 - 600 ml mleka,
 - 4 jajca.
 
-### 1.4 Predvidene tehnologije
+### 1.4 Uporabljene tehnologije
 
 Pri implementaciji uporabljamo obstoječe tehnologije projekta:
 
@@ -52,11 +52,11 @@ Pri implementaciji uporabljamo obstoječe tehnologije projekta:
 
 ### 1.5 Omejitve prve različice
 
-Prva različica bo omogočala preračunavanje številčno določenih količin sestavin.
+Prva različica omogoča preračunavanje številčno določenih količin sestavin.
 
 Za pravilno preračunavanje potrebujemo osnovno število porcij ter strukturirane podatke o sestavinah, ki vsebujejo naziv, količino in mersko enoto.
 
-Obstoječi recepti brez teh podatkov bodo ostali dostopni, vendar samodejno preračunavanje pri njih ne bo na voljo, dokler podatki ne bodo ustrezno dopolnjeni.
+Obstoječi recepti brez teh podatkov ostanejo dostopni, vendar samodejno preračunavanje pri njih ni na voljo, dokler avtor ne dopolni podatkov.
 
 Samodejno pretvarjanje merskih enot, na primer iz gramov v kilograme, ni del prve različice.
 
@@ -74,7 +74,7 @@ Kot uporabnik želim prilagoditi količine sestavin glede na število porcij, pr
 
 **GitHub Issue:** [#40 – US-9: Prilagajanje količin sestavin glede na število porcij](https://github.com/todatataa/moja-kuharica/issues/40)
 
-**Ocena zahtevnosti:** Določena bo z metodo Planning Poker.
+**Ocena zahtevnosti:** 28 SP (vsota ocen devetih nalog v poglavju 3.1).
 
 ### 2.2 Sprejemni kriteriji
 
@@ -173,33 +173,30 @@ Uporabniško zgodbo smo razdelili na manjše naloge, ki jih vodimo kot GitHub Su
 
 Glavna uporabniška zgodba je evidentirana kot [Issue #40](https://github.com/todatataa/moja-kuharica/issues/40).
 
-### Zaledna logika – Janja Đokić
+### 3.1 Naloge in ocene zahtevnosti
 
-| Naloga | Opis | Prioriteta | GitHub Issue |
-|---|---|---|---|
-| US-9.1 | Algoritem preračunavanja količin sestavin | Visoka | [#41](https://github.com/todatataa/moja-kuharica/issues/41) |
-| US-9.2 | Validacija in zaokroževanje količin | Visoka | [#42](https://github.com/todatataa/moja-kuharica/issues/42) |
-| US-9.3 | Enotni testi preračunavanja količin | Visoka | [#43](https://github.com/todatataa/moja-kuharica/issues/43) |
+Pri ocenjevanju smo uporabili lestvico za Planning Poker (1, 2, 3, 5, 8). Ivan je predlagal ocene za vseh devet nalog, Janja in Branka pa sta jih potrdili brez sprememb. Točke (SP) izražajo relativno zahtevnost nalog.
 
-**Odgovorna članica:** Janja Đokić
+| Naloga | Član | Opis | Ocena (SP) | Prioriteta | GitHub Issue |
+|---|---|---|---:|---|---|
+| US-9.1 | Janja | Algoritem preračunavanja količin sestavin | 3 | Visoka | [#41](https://github.com/todatataa/moja-kuharica/issues/41) |
+| US-9.2 | Janja | Validacija in zaokroževanje količin | 2 | Visoka | [#42](https://github.com/todatataa/moja-kuharica/issues/42) |
+| US-9.3 | Janja | Enotni testi preračunavanja količin | 3 | Visoka | [#43](https://github.com/todatataa/moja-kuharica/issues/43) |
+| US-9.4 | Ivan | Razširitev podatkovnega modela za porcije in sestavine | 5 | Visoka | [#56](https://github.com/todatataa/moja-kuharica/issues/56) |
+| US-9.5 | Ivan | REST API za preračunavanje količin sestavin | 3 | Visoka | [#57](https://github.com/todatataa/moja-kuharica/issues/57) |
+| US-9.6 | Ivan | Integracijski testi shranjevanja in preračunavanja sestavin | 3 | Visoka | [#58](https://github.com/todatataa/moja-kuharica/issues/58) |
+| US-9.7 | Branka | Obrazec za osnovne porcije in sestavine | 3 | Visoka | [#49](https://github.com/todatataa/moja-kuharica/issues/49) |
+| US-9.8 | Branka | Izbira porcij in prikaz preračunanih količin | 3 | Visoka | [#50](https://github.com/todatataa/moja-kuharica/issues/50) |
+| US-9.9 | Branka | Frontend testi in dokumentacija | 3 | Visoka | [#51](https://github.com/todatataa/moja-kuharica/issues/51) |
+| **Skupaj** | | | **28** | | |
 
-### Podatkovni model, REST API in integracijski testi – Ivan Todić
+Naloga US-9.4 je ocenjena s 5 SP, ker vključuje spremembo podatkovnega modela, shranjevanje in urejanje sestavin ter združljivost s starejšimi recepti.
 
-| Naloga | Opis | Predlagana prioriteta | GitHub Issue |
-|---|---|---|---|
-| US-9.4 | Razširitev podatkovnega modela za porcije in sestavine | Visoka | [#56](https://github.com/todatataa/moja-kuharica/issues/56) |
-| US-9.5 | REST API za preračunavanje količin sestavin | Visoka | [#57](https://github.com/todatataa/moja-kuharica/issues/57) |
-| US-9.6 | Integracijski testi shranjevanja in preračunavanja sestavin | Visoka | [#58](https://github.com/todatataa/moja-kuharica/issues/58) |
-
-Naloge Branke Jelača za obličje (US-9.7–US-9.9) so opisane v poglavju 9.
-
-### Spremljanje napredka
+### 3.2 Spremljanje napredka
 
 Na skupni tabli [Moja kuharica – Scrum](https://github.com/users/todatataa/projects/1) člani skupine ob začetku dela premaknejo nalogo iz **Todo** v **In Progress**, po preverjanju pa v **Done**.
 
-Dne 27. 12. 2026 je bilo pri zgodbi #40 zaprtih šest od devetih podnalog (#41–#43 in #49–#51). Odprte so bile še #56–#58.
-
-**Ocene zahtevnosti:** Dopolnimo po skupinskem ocenjevanju z metodo Planning Poker.
+Dne 27. 12. 2026 je bilo pri zgodbi #40 zaprtih šest od devetih podnalog (#41–#43 in #49–#51). Po testiranju smo spremembe za naloge #56–#58 prek [PR #60](https://github.com/todatataa/moja-kuharica/pull/60) združili v vejo `main` in naloge premaknili v **Done**. S tem smo zaključili vseh devet nalog.
 
 ## 4. Implementacija zaledja – preračunavanje količin
 
@@ -405,7 +402,7 @@ Pri pripravi zalednega dela funkcionalnosti smo uporabili:
 
 ## 8. GitHub implementacija
 
-Za razvoj zaledne logike je predvidena ločena razvojna veja:
+Janja je logiko za preračunavanje razvila na veji
 
 `feature/ingredient-scaling-service`
 
@@ -423,12 +420,6 @@ Razvojna naloga je povezana z uporabniško zgodbo US-9 in naslednjimi GitHub Iss
 Ivanova veja `feature/ingredient-scaling-api` zajema naloge #56, #57 in #58 iz poglavja 3.
 
 ## 9. Obličje – Branka Jelača
-
-| Naloga | Vsebina | Prioriteta | GitHub Issue |
-|---|---|---|---|
-| US-9.7 | Obrazec za osnovne porcije in sestavine | Visoka | [#49](https://github.com/todatataa/moja-kuharica/issues/49) |
-| US-9.8 | Izbira porcij in prikaz preračunanih količin | Visoka | [#50](https://github.com/todatataa/moja-kuharica/issues/50) |
-| US-9.9 | Frontend testi in dokumentacija | Visoka | [#51](https://github.com/todatataa/moja-kuharica/issues/51) |
 
 ### 9.1 Obrazec
 

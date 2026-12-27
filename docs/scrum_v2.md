@@ -4,13 +4,13 @@
 
 ### 1.1 Predlaganje receptov glede na razpoložljive sestavine
 
-V okviru druge Scrum naloge bomo aplikacijo **Moja kuharica** nadgradili s funkcionalnostjo predlaganja receptov na podlagi sestavin, ki jih ima uporabnik trenutno doma.
+V okviru druge Scrum naloge smo aplikacijo **Moja kuharica** nadgradili s funkcionalnostjo predlaganja receptov na podlagi sestavin, ki jih ima uporabnik trenutno doma.
 
-Uporabnik bo lahko vnesel seznam razpoložljivih sestavin, aplikacija pa bo poiskala recepte, ki jih lahko pripravi iz vnesenih sestavin.
+Uporabnik vnese seznam razpoložljivih sestavin, aplikacija pa poišče recepte, ki jih lahko pripravi iz vnesenih sestavin.
 
 **Glavni cilj funkcionalnosti** je zmanjšati količino zavržene hrane in nepotrebne nakupe, saj bo uporabnik lažje uporabil sestavine, ki jih že ima.
 
-### 1.2 Predvideno delovanje
+### 1.2 Delovanje
 
 1. Uporabnik odpre razdelek za predlaganje receptov.
 2. Vnese sestavine, ki jih ima doma, ločene z vejicami.
@@ -21,7 +21,7 @@ Uporabnik bo lahko vnesel seznam razpoložljivih sestavin, aplikacija pa bo pois
 
 ### 1.3 Tehnologije
 
-Pri implementaciji bomo uporabili obstoječe tehnologije projekta:
+Pri implementaciji smo uporabili obstoječe tehnologije projekta:
 
 - **Java in Spring Boot** – implementacija zaledne logike in REST API-ja.
 - **React** – uporabniški vmesnik za vnos sestavin in prikaz predlogov.
@@ -31,9 +31,9 @@ Pri implementaciji bomo uporabili obstoječe tehnologije projekta:
 
 ### 1.4 Omejitve prve različice
 
-V prvi različici bomo implementirali preprosto primerjavo nazivov sestavin.
+V prvi različici smo implementirali preprosto primerjavo nazivov sestavin.
 
-Pri primerjavi ne bomo upoštevali velikih in malih črk ter odvečnih presledkov.
+Pri primerjavi zanemarimo razlike v velikosti črk in odvečne presledke.
 
 Aplikacija ne preverja zaloge po količinah, ne pretvarja enot in ne prepoznava sopomenk ali slovničnih oblik.
 
@@ -51,7 +51,7 @@ Kot uporabnik želim vnesti sestavine, ki jih imam trenutno doma, in prejeti pre
 
 **GitHub Issue:** [#36 – US-8: Predlaganje receptov](https://github.com/todatataa/moja-kuharica/issues/36)
 
-**Ocena zahtevnosti:** ocene po nalogah so v poglavju 3.1.
+**Ocena zahtevnosti:** 28 SP (vsota ocen devetih nalog v poglavju 3.1).
 
 ### 2.2 Sprejemni kriteriji
 
@@ -134,7 +134,7 @@ Uporabniško zgodbo smo razdelili na devet nalog, ki jih spremljamo na GitHubu.
 
 ### Razdelitev zgodbe
 
-Za izvedbo US-8 smo predvideli devet nalog. Razdelitev omogoča ločeno spremljanje zaledja, povezave API in obličja.
+Za izvedbo US-8 smo izvedli devet nalog. Razdelitev omogoča ločeno spremljanje zaledja, povezave API in obličja.
 
 | Naloga | Odgovorni član | Vsebina | Issue |
 |---|---|---|---|
@@ -150,17 +150,9 @@ Za izvedbo US-8 smo predvideli devet nalog. Razdelitev omogoča ločeno spremlja
 
 ### 3.1 Načrtovanje in ocenjevanje
 
-Pri razvoju funkcionalnosti uporabljamo agilni pristop Scrum.
+Pri ocenjevanju smo uporabili lestvico za Planning Poker (1, 2, 3, 5, 8). Ivan je predlagal ocene za vseh devet nalog, Janja in Branka pa sta jih potrdili brez sprememb. Točke (SP) izražajo relativno zahtevnost nalog.
 
-Zahteve stranke smo zapisali kot uporabniško zgodbo US-8, ki smo ji določili sprejemne kriterije.
-
-Uporabniško zgodbo razdelimo na manjše naloge, ki jih vodimo kot GitHub Issues.
-
-Za načrtovanje uporabljamo metodo **Planning Poker** in Fibonacci-jevo lestvico (1, 2, 3, 5, 8).
-
-Scrum Master pripravi seznam nalog za ocenjevanje vseh članov. Pri Planning Pokerju člani primerjajo ocene in razložijo razlike. Spodnja tabela vsebuje delovne ocene zahtevnosti in prioritete.
-
-| Naloga | Predlog (SP) | Predlagana prioriteta | Razlog |
+| Naloga | Ocena (SP) | Prioriteta | Razlog |
 |---|---:|---|---|
 | US-8.1 | 2 | Visoka | Normalizacija besedila, presledkov in praznih vrednosti. |
 | US-8.2 | 5 | Visoka | Primerjava sestavin in filtriranje receptov prek repozitorija. |
@@ -172,10 +164,6 @@ Scrum Master pripravi seznam nalog za ocenjevanje vseh članov. Pri Planning Pok
 | US-8.8 | 3 | Visoka | Prikaz rezultatov, podrobnosti in praznega seznama. |
 | US-8.9 | 5 | Visoka | Testi, uskladitev z API-jem, dokumentacija in skupno preverjanje. |
 | **Skupaj** | **28** | | |
-
-Ocene izražajo relativno zahtevnost nalog na lestvici 1, 2, 3, 5, 8.
-
-**Ocene zahtevnosti:** tabela zgoraj.
 
 ### 3.2 Spremljanje napredka
 
@@ -191,7 +179,7 @@ Vsak član je odgovoren za posodabljanje statusa svojih nalog.
 
 Scrum Master Ivan spremlja povezave podnalog z zgodbo #36, odgovorne osebe in statuse. Člani premikajo naloge med Todo, In Progress in Done glede na napredek. Ivan spremlja napredek skupine in beleži pomembne spremembe v poročilu.
 
-Dne 27. 12. 2026 je bilo pri zgodbi #36 zaprtih šest od devetih podnalog (#37–#39 in #45–#47). Odprte so bile še #53–#55.
+Dne 27. 12. 2026 je bilo pri zgodbi #36 zaprtih šest od devetih podnalog (#37–#39 in #45–#47). Po testiranju smo spremembe za naloge #53–#55 prek [PR #59](https://github.com/todatataa/moja-kuharica/pull/59) združili v vejo `main` in naloge premaknili v **Done**. S tem smo zaključili vseh devet nalog.
 
 ## 4. Razdelitev nalog – Janja Đokić
 
@@ -350,7 +338,7 @@ Vseh sedem primerov v `RecipeSuggestionIntegrationTest` je uspelo. Spring Boot i
 
 ## 6. Implementacija obličja – Branka Jelača
 
-| Naloga | Vsebina | GitHub Issue | Predlagana prioriteta |
+| Naloga | Vsebina | GitHub Issue | Prioriteta |
 |---|---|---|---|
 | US-8.7 | Obrazec za vnos razpoložljivih sestavin | [#45](https://github.com/todatataa/moja-kuharica/issues/45) | Visoka |
 | US-8.8 | Prikaz predlogov, praznega rezultata in podrobnosti | [#46](https://github.com/todatataa/moja-kuharica/issues/46) | Visoka |
@@ -390,12 +378,6 @@ Za demonstracijo zaženite PostgreSQL, zaledje in obličje. Vnesite nazive sesta
 5. Vnesite naziv, ki ga ni v nobenem receptu, ter preverite obvestilo o praznem rezultatu.
 6. Preverite tudi velike črke, odvečne presledke in prazen vnos.
 
-### 8.2 Naloge za spremljanje
-
-Za US-8.7, US-8.8 in US-8.9 je odgovorna Branka Jelača. Ob začetku dela se naloge premaknejo v **In Progress**, po preverjanju v **Done**. Naloge #45–#47 so podnaloge glavne zgodbe [US-8 #36](https://github.com/todatataa/moja-kuharica/issues/36).
-
-Za Planning Poker uporabite lestvico 1, 2, 3, 5, 8. Vsak član poda oceno, skupina primerja razlike in določi končno oceno. Prioritete nalog so navedene v poglavju 3.1.
-
-### 8.3 Zaključek
+### 8.2 Zaključek
 
 Uspešno smo izvedli sedem enotnih in sedem integracijskih testov zaledja ter sedem testov obličja za US-8. Gradnja obličja je uspela. V brskalniku smo potrdili, da iskanje po nazivih najde recept s količinami in enotami. Lokalni API je za `moka, mleko, jajca` vrnil recept Palacinke (ID 22), tudi ob uporabi velikih črk in dodatnih presledkov. Za `moka, mleko` je vrnil prazen seznam.
