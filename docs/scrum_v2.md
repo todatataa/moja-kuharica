@@ -35,7 +35,7 @@ V prvi različici bomo implementirali preprosto primerjavo nazivov sestavin.
 
 Pri primerjavi ne bomo upoštevali velikih in malih črk ter odvečnih presledkov.
 
-Samodejno prepoznavanje sopomenk, slovničnih oblik, količin sestavin, merskih enot in uporaba umetne inteligence niso del te implementacije.
+Aplikacija ne preverja zaloge po količinah, ne pretvarja enot in ne prepoznava sopomenk ali slovničnih oblik.
 
 ## 2. Uporabniška zgodba in sprejemni kriteriji
 
@@ -120,7 +120,7 @@ Uporabniška zgodba US-8 določa pričakovano funkcionalnost in korist za uporab
 
 Sprejemni kriteriji omogočajo preverjanje pravilnega delovanja aplikacije, načela INVEST pa pomagajo zagotoviti, da je uporabniška zgodba dovolj jasna, izvedljiva in primerna za agilni razvoj.
 
-Uporabniško zgodbo bomo razdelili na manjše naloge, ki jih bomo vodili kot GitHub Issues.
+Uporabniško zgodbo smo razdelili na devet nalog, ki jih spremljamo na GitHubu.
 
 ## 3. Organizacija dela po metodi Scrum
 
@@ -141,9 +141,9 @@ Za izvedbo US-8 smo predvideli devet nalog. Razdelitev omogoča ločeno spremlja
 | US-8.1 | Janja | Normalizacija sestavin | [#37](https://github.com/todatataa/moja-kuharica/issues/37) |
 | US-8.2 | Janja | Algoritem predlaganja | [#38](https://github.com/todatataa/moja-kuharica/issues/38) |
 | US-8.3 | Janja | Enotni testi | [#39](https://github.com/todatataa/moja-kuharica/issues/39) |
-| US-8.4 | Ivan | REST kontroler | — |
-| US-8.5 | Ivan | Povezava z Janjino storitvijo | — |
-| US-8.6 | Ivan | API-pomožnik in integracijski testi | — |
+| US-8.4 | Ivan | REST kontroler | [#53](https://github.com/todatataa/moja-kuharica/issues/53) |
+| US-8.5 | Ivan | Povezava z Janjino storitvijo | [#54](https://github.com/todatataa/moja-kuharica/issues/54) |
+| US-8.6 | Ivan | API-pomožnik in integracijski testi | [#55](https://github.com/todatataa/moja-kuharica/issues/55) |
 | US-8.7 | Branka | Obrazec za sestavine | [#45](https://github.com/todatataa/moja-kuharica/issues/45) |
 | US-8.8 | Branka | Prikaz predlogov | [#46](https://github.com/todatataa/moja-kuharica/issues/46) |
 | US-8.9 | Branka | Preverjanje in dokumentacija obličja | [#47](https://github.com/todatataa/moja-kuharica/issues/47) |
@@ -179,7 +179,7 @@ Ocene izražajo relativno zahtevnost nalog na lestvici 1, 2, 3, 5, 8.
 
 ### 3.2 Spremljanje napredka
 
-Napredek nalog spremljamo na GitHubu.
+Napredek nalog spremljamo na skupni tabli [Moja kuharica – Scrum](https://github.com/users/todatataa/projects/1).
 
 Predvideni statusi nalog so:
 
@@ -191,7 +191,7 @@ Vsak član je odgovoren za posodabljanje statusa svojih nalog.
 
 Scrum Master Ivan spremlja povezave podnalog z zgodbo #36, odgovorne osebe in statuse. Člani premikajo naloge med Todo, In Progress in Done glede na napredek. Ivan spremlja napredek skupine in beleži pomembne spremembe v poročilu.
 
-Ob pregledu podnalog #36 so bile #37–#39 zaključene, #45–#47 pa v izvajanju.
+Dne 27. 12. 2026 je bilo pri zgodbi #36 zaprtih šest od devetih podnalog (#37–#39 in #45–#47). Odprte so bile še #53–#55.
 
 ## 4. Razdelitev nalog – Janja Đokić
 
@@ -310,7 +310,7 @@ Teste zaženemo v mapi `backend` z ukazom:
 
 Trenutni algoritem uporablja preprosto primerjavo nazivov sestavin.
 
-Ne prepoznava samodejno različnih slovničnih oblik, sopomenk ali količin sestavin.
+Pri primerjavi izpusti začetno številčno količino in podprto mersko enoto. Tako vnos `moka, mleko, jajca` najde tudi recept s sestavinami `200 g moka, 500 ml mleko, 3 kos jajca`. Zapis v bazi ostane nespremenjen. Različnih slovničnih oblik in sopomenk ne izenačuje.
 
 Na primer, zapisa `jajca` in `2 jajci` se ne obravnavata kot enakovredna.
 
@@ -340,6 +340,14 @@ Razvita sta bila naslednja razreda:
 
 Implementacija je povezana z uporabniško zgodbo US-8 in nalogami #37, #38 ter #39.
 
+### REST API in integracijski testi – Ivan Todić
+
+- **US-8.4** – `RecipeSuggestionController` sprejme javni zahtevek `GET /api/recipes/suggestions?ingredients=moka,mleko`. Če parameter manjka ali vsebuje le presledke in vejice, vrne HTTP 400.
+- **US-8.5** – Kontroler pokliče `RecipeSuggestionService.suggestRecipes`. Za vsak ustrezen recept vrne identifikator in naslov, na primer `[{"id":12,"title":"Palačinke"}]`. Če ni zadetkov, vrne HTTP 200 in `[]`. Podrobnosti se naložijo šele ob kliku na **Poglej** prek `GET /api/recipes/{id}`.
+- **US-8.6** – Funkcija `fetchRecipeSuggestions` v modulu `suggestionsApi.js` kodira parameter z `URLSearchParams` in pošlje zahtevek prek `apiFetch`. Ob neuspešnem zahtevku ali neveljavnem odgovoru komponenta prikaže sporočilo o napaki.
+
+Vseh sedem primerov v `RecipeSuggestionIntegrationTest` je uspelo. Spring Boot in MockMvc sta s pravo storitvijo in repozitorijem na začasni bazi H2 v načinu PostgreSQL preverila ujemanje kljub presledkom in velikim črkam, izločitev recepta z manjkajočo sestavino, prazen rezultat ter manjkajoč, prazen ali neveljaven vnos. Dodatni test preveri iskanje po nazivih, izločitev recepta brez jajc v vnosu in ohranitev prvotnih količin. Po vsakem testu se spremembe v bazi razveljavijo.
+
 ## 6. Implementacija obličja – Branka Jelača
 
 | Naloga | Vsebina | GitHub Issue | Predlagana prioriteta |
@@ -364,7 +372,7 @@ Uporabljeni so React, JavaScript, CSS, Spring Boot in REST. Primerjava sestavin 
 | Nalaganje | Uspešno | Test preveri prikaz stanja nalaganja. |
 | Napaka | Uspešno | Test preveri prikaz opozorila pri podani napaki. |
 | Gradnja obličja | Uspešno | `npm run build` |
-| Povezava z API-jem | Ločen del | Klic uporablja modul `suggestionsApi.js`. |
+| Klic API-ja | Uspešno | Dva testa s simuliranim odzivom preverita kodiranje, seznam, prazne rezultate, HTTP 400 in neveljavno obliko odgovora. |
 | Napaka API-ja in podrobnosti | Prikaz pripravljen | Test preverja prikaz opozorila pri podani napaki. |
 
 Ukaz `node --test test/RecipeSuggestions.test.js` v mapi `frontend` preverja obrazec, prikaz naslova in gumba ter prazen rezultat.
@@ -390,4 +398,4 @@ Za Planning Poker uporabite lestvico 1, 2, 3, 5, 8. Vsak član poda oceno, skupi
 
 ### 8.3 Zaključek
 
-Obrazec in prikaz sta pripravljena. Vseh sedem testov RecipeSuggestionServiceTest in pet testov obličja je uspelo. Gradnja obličja je uspela. Povezava z Ivanovim kontrolerjem v tem preizkusu ni bila vključena.
+Uspešno smo izvedli sedem enotnih in sedem integracijskih testov zaledja ter sedem testov obličja za US-8. Gradnja obličja je uspela. V brskalniku smo potrdili, da iskanje po nazivih najde recept s količinami in enotami. Lokalni API je za `moka, mleko, jajca` vrnil recept Palacinke (ID 22), tudi ob uporabi velikih črk in dodatnih presledkov. Za `moka, mleko` je vrnil prazen seznam.
