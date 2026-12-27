@@ -9,9 +9,14 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Set;
 import java.util.stream.Collectors;
+import java.util.regex.Pattern;
 
 @Service
 public class RecipeSuggestionService {
+
+    // Obrazec za porcije shrani npr. "200 g moka". Primerjamo samo naziv.
+    private static final Pattern QUANTITY_PREFIX = Pattern.compile(
+            "^\\d+(?:\\.\\d+)?\\s*(?:(?:mg|g|dag|dkg|kg|ml|cl|dl|l|kos|kosi|kosov|žlica|žlici|žlice|žlic|žlička|žličke|žličk)\\.?\\s+|\\s+)(?=\\S)");
 
     private final RecipeRepository recipeRepository;
 
@@ -30,6 +35,7 @@ public class RecipeSuggestionService {
                 .map(String::trim)
                 .map(s -> s.replaceAll("\\s+", " "))
                 .map(s -> s.toLowerCase(Locale.ROOT))
+                .map(s -> QUANTITY_PREFIX.matcher(s).replaceFirst(""))
                 .filter(s -> !s.isEmpty())
                 .collect(Collectors.toSet());
     }

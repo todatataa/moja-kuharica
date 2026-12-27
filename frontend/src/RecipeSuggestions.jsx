@@ -1,3 +1,4 @@
+import { fetchRecipeSuggestions } from "./suggestionsApi";
 import { useRef, useState } from "react";
 import RecipeSuggestionsForm from "./RecipeSuggestionsForm";
 import RecipeSuggestionsResults from "./RecipeSuggestionsResults";
@@ -16,10 +17,6 @@ export default function RecipeSuggestions() {
     setError("");
     setResults(null);
     try {
-      // Ivanova povezava z API-jem bo na voljo po združitvi njegove veje.
-      const modules = import.meta.glob("./suggestionsApi.js");
-      if (!modules["./suggestionsApi.js"]) throw new Error("API še ni povezan.");
-      const { fetchRecipeSuggestions } = await modules["./suggestionsApi.js"]();
       const data = await fetchRecipeSuggestions(ingredients);
       if (id === request.current) { setResults(data); setSearch(id); }
     } catch {
