@@ -1,12 +1,11 @@
-import { formatQuantity, ingredientText, scalePreview, validServings } from "./portionIngredients";
+import { formatQuantity, ingredientText } from "./portionIngredients";
 
-export default function ScaledIngredients({ ingredients, base, servings }) {
+export default function ScaledIngredients({ ingredients }) {
   return <ul>
-    {ingredients.map((item, index) => {
-      const quantity = scalePreview(item.quantity, base, servings);
-      return <li key={index}>{validServings(servings) && quantity !== null
-        ? ingredientText({ ...item, quantity: formatQuantity(quantity) })
-        : ingredientText(item)}</li>;
-    })}
+    {ingredients.map((item, index) => (
+      <li key={index}>{ingredientText({
+        ...item, quantity: item.quantity == null ? "" : formatQuantity(item.quantity),
+      })}</li>
+    ))}
   </ul>;
 }

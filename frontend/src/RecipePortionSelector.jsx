@@ -12,7 +12,7 @@ export default function RecipePortionSelector({ base, value, onChange }) {
     <div className="portion-actions">
       <button type="button" className="btn-text" disabled={!valid || Number(value) <= 1}
         onClick={() => onChange(String(Number(value) - 1))}>− Ena porcija</button>
-      <button type="button" className="btn-text" disabled={!valid || !Number.isSafeInteger(Number(value) + 1)}
+      <button type="button" className="btn-text" disabled={!valid || !validServings(Number(value) + 1)}
         onClick={() => onChange(String(Number(value) + 1))}>+ Ena porcija</button>
     </div>
     {!valid && <p role="alert">Vnesite celo število porcij, večje od 0.</p>}
