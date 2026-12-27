@@ -11,7 +11,7 @@ export function ingredientText({ quantity, unit, name }) {
 }
 
 export function validServings(value) {
-  return /^\d+$/.test(String(value)) && Number.isSafeInteger(Number(value)) && Number(value) > 0;
+  return /^\d+$/.test(String(value)) && Number(value) <= 2147483647 && Number(value) > 0;
 }
 
 export function scalePreview(quantity, base, target) {
@@ -21,6 +21,5 @@ export function scalePreview(quantity, base, target) {
   return Number.isFinite(scaled) ? Math.round((scaled + Number.EPSILON) * 100) / 100 : null;
 }
 
-export const formatQuantity = value => new Intl.NumberFormat("sl-SI", {
-  maximumFractionDigits: 2,
-}).format(value);
+const decimal = new Intl.NumberFormat("sl-SI", { maximumFractionDigits: 10, useGrouping: false });
+export const formatQuantity = value => decimal.format(value);

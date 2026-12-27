@@ -321,10 +321,13 @@ export default function App() { //nova stanja
     }
     const body = { ...fields, preparationTimeMinutes: Number(form.preparationTimeMinutes) || 0 };
     if (structured) {
-      const items = ingredientDetails.filter(item => item.name.trim());
-      body.ingredients = items.map(ingredientText).join(", ");
+      if (!ingredientDetails.length || ingredientDetails.some(item => !item.name.trim())) {
+        say("Vnesite vsaj eno sestavino in izpolnite vse nazive.", true);
+        return;
+      }
+      body.ingredients = ingredientDetails.map(ingredientText).join(", ");
       body.baseServings = Number(baseServings);
-      body.ingredientDetails = items.map(item => ({
+      body.ingredientDetails = ingredientDetails.map(item => ({
         name: item.name.trim(), unit: item.unit.trim(),
         quantity: item.quantity === "" ? null : Number(item.quantity),
       }));
@@ -400,7 +403,7 @@ export default function App() { //nova stanja
       carbohydrates: r.carbohydrates ?? "",
       fat: r.fat ?? "",
       baseServings: r.baseServings ?? "",
-      ingredientDetails: Array.isArray(r.ingredientDetails) ? r.ingredientDetails.map(item => ({
+      ingredientDetails: r.ingredientDetails?.length ? r.ingredientDetails.map(item => ({
         name: item.name ?? "", unit: item.unit ?? "", quantity: item.quantity ?? "",
       })) : (r.ingredients || "").split(",").filter(s => s.trim()).map(parseIngredient),
       structured: validServings(r.baseServings),

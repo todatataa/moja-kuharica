@@ -161,7 +161,7 @@ Sprejemni kriteriji omogočajo preverjanje pravilnega delovanja preračunavanja 
 
 Uporabniško zgodbo smo razdelili na manjše naloge, ki jih vodimo kot GitHub Sub-issues.
 
-## 3. Razdelitev nalog – Janja Đokić
+## 3. Razdelitev nalog in spremljanje napredka
 
 ### Vloge v skupini
 
@@ -173,7 +173,7 @@ Uporabniško zgodbo smo razdelili na manjše naloge, ki jih vodimo kot GitHub Su
 
 Glavna uporabniška zgodba je evidentirana kot [Issue #40](https://github.com/todatataa/moja-kuharica/issues/40).
 
-Za implementacijo zaledne logike smo pripravili tri podnaloge.
+### Zaledna logika – Janja Đokić
 
 | Naloga | Opis | Prioriteta | GitHub Issue |
 |---|---|---|---|
@@ -182,6 +182,22 @@ Za implementacijo zaledne logike smo pripravili tri podnaloge.
 | US-9.3 | Enotni testi preračunavanja količin | Visoka | [#43](https://github.com/todatataa/moja-kuharica/issues/43) |
 
 **Odgovorna članica:** Janja Đokić
+
+### Podatkovni model, REST API in integracijski testi – Ivan Todić
+
+| Naloga | Opis | Predlagana prioriteta | GitHub Issue |
+|---|---|---|---|
+| US-9.4 | Razširitev podatkovnega modela za porcije in sestavine | Visoka | [#56](https://github.com/todatataa/moja-kuharica/issues/56) |
+| US-9.5 | REST API za preračunavanje količin sestavin | Visoka | [#57](https://github.com/todatataa/moja-kuharica/issues/57) |
+| US-9.6 | Integracijski testi shranjevanja in preračunavanja sestavin | Visoka | [#58](https://github.com/todatataa/moja-kuharica/issues/58) |
+
+Naloge Branke Jelača za obličje (US-9.7–US-9.9) so opisane v poglavju 9.
+
+### Spremljanje napredka
+
+Na skupni tabli [Moja kuharica – Scrum](https://github.com/users/todatataa/projects/1) člani skupine ob začetku dela premaknejo nalogo iz **Todo** v **In Progress**, po preverjanju pa v **Done**.
+
+Dne 27. 12. 2026 je bilo pri zgodbi #40 zaprtih šest od devetih podnalog (#41–#43 in #49–#51). Odprte so bile še #56–#58.
 
 **Ocene zahtevnosti:** Dopolnimo po skupinskem ocenjevanju z metodo Planning Poker.
 
@@ -337,17 +353,40 @@ Teste zaženemo v mapi `backend` z ukazom:
 
 `./mvnw -Dtest=IngredientScalingServiceTest test`
 
-**Rezultat izvajanja testov:** Dopolnimo po preverjanju izpisa Maven.
+Vseh 10 enotnih testov razreda `IngredientScalingServiceTest` je uspelo pri zagonu z JUnit Platform.
 
 **Povezana naloga:** [US-9.3 – Enotni testi preračunavanja količin](https://github.com/todatataa/moja-kuharica/issues/43)
 
-## 6. Omejitve trenutne implementacije
+## 6. Podatkovni model, REST API in integracijski testi – Ivan Todić
 
-Trenutno pripravljena poslovna logika omogoča preračunavanje ene številčne količine sestavine na podlagi osnovnega in novega števila porcij.
+### 6.1 Shranjevanje in urejanje (#56)
 
-Za uporabo funkcionalnosti na celotnem receptu je potrebna še povezava s podatkovnim modelom, REST API-jem in uporabniškim vmesnikom.
+`Recipe` hrani osnovno število porcij (`baseServings`) in urejen seznam `ingredientDetails`. JPA shrani vrednosti tipa `RecipeIngredient` v tabelo `recipe_ingredients`. Vsaka vrstica vsebuje povezavo na recept, vrstni red, naziv, količino tipa `BigDecimal` in enoto. Sestavina brez količine, na primer »sol po okusu«, ostane nespremenjena.
 
-Obstoječi model recepta trenutno hrani sestavine kot besedilo, zato bo za zanesljivo preračunavanje treba zagotoviti strukturirano shranjevanje količin in merskih enot.
+`POST /api/recipes` ustvari recept, `PUT /api/recipes/{id}` pa po preverjanju pravic posodobi recept in njegove sestavine. Pri strukturiranem vnosu zahtevamo pozitivno celo število porcij, vsaj eno sestavino z nazivom in nenegativne količine, kadar so podane. Zaledje iz seznama sestavi tudi besedilo `ingredients`. Pri predlaganju receptov se uporabijo nazivi brez merskih enot.
+
+Stari recepti ohranijo besedilne sestavine. Za preračun avtor odpre urejanje, izbere **Vnos porcij in količin**, vnese osnovno število porcij, preveri sestavine in shrani recept.
+
+### 6.2 Preračunavanje (#57)
+
+`GET /api/recipes/{id}/scaled?servings=4` vrne JSON s polji `baseServings`, `servings` in `ingredientDetails`. Kontroler za vsako številčno količino pokliče `IngredientScalingService.scaleQuantity`. Pri osnovnem številu porcij vrne prvotne količine brez zaokroževanja. Izračun ne spremeni zapisa v bazi.
+
+Če število porcij manjka, ni pozitivno celo število ali recept nima podatkov za preračun, API vrne HTTP 400. Za neobstoječ recept vrne HTTP 404.
+
+### 6.3 Integracijski testi (#58)
+
+Vseh 11 primerov v `IngredientScalingIntegrationTest` je uspelo. Uporabili smo Spring Boot, MockMvc, JUnit Platform in začasno bazo H2 v načinu PostgreSQL.
+
+| Preverjanje | Rezultat |
+|---|---|
+| Shranjevanje, povečanje in zmanjšanje porcij | Pri prehodu z 2 na 4 porcije se 200 g, 500 ml in 3 kosi spremenijo v 400 g, 1000 ml in 6 kosov. Pri eni porciji dobimo 1,5 kosa. |
+| Urejanje in natančnost | Po urejanju ostane pri treh porcijah 1,005 l, pri eni porciji dobimo 0,34 l. |
+| Stari recepti | Besedilo ostane dostopno. Po dopolnitvi recepta delujeta preračun in iskanje po nazivu. |
+| Neveljavni podatki | Preverili smo manjkajoče, prazne, ničelne, negativne, decimalne in neštevilske vnose porcij, negativno količino, prazen naziv ter neobstoječ recept. |
+
+Za ponovitev v mapi `backend` uporabimo `./mvnw -Dtest=IngredientScalingIntegrationTest,IngredientScalingServiceTest test` s pripravljeno testno bazo.
+
+### 6.4 Omejitve
 
 Samodejno pretvarjanje merskih enot ni implementirano. Izračun spreminja številčno količino, merska enota pa ostane nespremenjena.
 
@@ -381,7 +420,7 @@ Razvojna naloga je povezana z uporabniško zgodbo US-9 in naslednjimi GitHub Iss
 - [#42 – Validacija in zaokroževanje količin](https://github.com/todatataa/moja-kuharica/issues/42)
 - [#43 – Enotni testi preračunavanja količin](https://github.com/todatataa/moja-kuharica/issues/43)
 
-Po preverjanju delovanja bomo implementacijo in dokumentacijo shranili v Git ter povezali ustrezne commite z GitHub Issues.
+Ivanova veja `feature/ingredient-scaling-api` zajema naloge #56, #57 in #58 iz poglavja 3.
 
 ## 9. Obličje – Branka Jelača
 
@@ -395,22 +434,28 @@ Po preverjanju delovanja bomo implementacijo in dokumentacijo shranili v Git ter
 
 `RecipeIngredientsEditor.jsx` omogoča vnos osnovnega števila porcij ter naziva, količine in enote sestavine. Sestavine lahko dodajamo in odstranjujemo. Obrazec preverja pozitivno celo število porcij in nenegativne količine. Uporabnik lahko izbere tudi besedilni vnos za starejše recepte.
 
-`App.jsx` pripravi polja `baseServings` in `ingredientDetails` ter besedilni zapis `ingredients` za obstoječi obrazec. Strukturirani podatki zahtevajo podporo v modelu in REST API-ju za shranjevanje in ponovno branje. Trenutni model Recipe teh polj še ne vsebuje.
+`App.jsx` pripravi polja `baseServings` in `ingredientDetails` ter besedilni zapis `ingredients` za obstoječi obrazec. Ob urejanju znova naloži shranjene porcije in sestavine.
 
 ### 9.2 Prikaz
 
 `RecipePortionSelector.jsx` omogoča vnos, povečanje in zmanjšanje porcij ter vrnitev na osnovno število. `ScaledIngredients.jsx` prikazuje količine z nazivi in enotami. `RecipePortions.jsx` poveže prikaz s podrobnostmi recepta. Če osnovno število porcij manjka, se sestavine prikažejo brez izbire porcij.
 
-`portionIngredients.js` pripravi lokalni predogled po formuli osnovna količina × novo število porcij / osnovno število porcij. Predogled uporablja največ dve decimalni mesti. Končna povezava z REST izračunom uporablja pogodbo, ki jo določi Ivanov kontroler. Izračun v zaledju uporablja BigDecimal in HALF_UP.
+Ob spremembi porcij komponenta `RecipePortions.jsx` prek `apiFetch` pridobi preračunane sestavine. Prejšnji zahtevek prekliče, da starejši odgovor ne prepiše trenutnega. Ob napaki prikaže opozorilo in osnovne količine. Gumb **Osnovne porcije** obnovi izvirni seznam brez novega zahtevka.
 
 `App.css` določa prilagodljivo postavitev vnosnih vrstic, izbire porcij in opozoril. Uporabljeni so React, JavaScript in CSS.
 
 ### 9.3 Testi
 
-V mapi `frontend` izvedemo `node --test test/RecipePortions.test.js`. Pet testov preverja povečanje, zmanjšanje, enako število porcij, decimalne in ničelne količine, neveljavne porcije, prikaz enot ter stare recepte. Vseh pet testov in gradnja `npm run build` so uspeli.
+V mapi `frontend` izvedemo `node --test test/RecipePortions.test.js`. Pet testov preverja povečanje, zmanjšanje, enako število porcij, decimalne in ničelne količine, neveljavne porcije, prikaz enot ter stare recepte. Dodatna testa s simuliranim odgovorom preverita klic API-ja, prikaz brez ponovnega množenja in obravnavo napak. Vseh sedem testov in gradnja `npm run build` so uspeli.
 
-Preizkus celotne povezave z REST API-jem, shranjevanja strukturiranih sestavin in obravnave napake API-ja je ločen integracijski preizkus. Za to so potrebni Ivanov endpoint, dogovor o podatkovnih poljih in podpora shranjevanja v zaledju.
+### 9.4 Demonstracija in ročni preizkus
 
-### 9.4 Demonstracija
+V brskalniku smo preverili delovanje izbire porcij. Pri receptu Palacinke (ID 22) smo odzive preverili tudi neposredno prek lokalnega API-ja `GET /api/recipes/22/scaled?servings=4` s spremembo parametra `servings`.
 
-Primer za 2 porciji vsebuje 200 g moke in 300 ml mleka. Pri 4 porcijah je predviden prikaz 400 g in 600 ml. Pri vrnitvi na 2 porciji se prikažeta osnovni količini. Vnos 0 porcij prikaže opozorilo.
+| Porcije | Moka | Mleko | Jajca |
+|---|---:|---:|---:|
+| 2 (osnovne) | 200 g | 500 ml | 3 kos |
+| 4 | 400 g | 1000 ml | 6 kos |
+| 1 | 100 g | 250 ml | 1,5 kos |
+
+Zahtevek za 0 porcij je vrnil HTTP 400. Po vrnitvi na 2 porciji je API vrnil prvotne količine.

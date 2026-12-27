@@ -4,6 +4,8 @@ import si.feri.backend.AppUser;
 import si.feri.backend.PagedResponse;
 import si.feri.backend.repository.RatingRepository;
 import si.feri.backend.Recipe;
+import si.feri.backend.RecipeIngredient;
+import java.util.stream.Collectors;
 import si.feri.backend.repository.RecipeRepository;
 import si.feri.backend.repository.UserRepository;
 
@@ -84,6 +86,31 @@ public class RecipeController {
 
 
 
+    private void prepareIngredients(Recipe recipe) {
+        var items = recipe.getIngredientDetails();
+        Integer base = recipe.getBaseServings();
+        if (base == null && items.isEmpty()) return; // Stari besedilni recept
+        if (base == null || base <= 0 || items.isEmpty()) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
+                    "Vnesite pozitivno število porcij in vsaj eno sestavino.");
+        }
+        for (RecipeIngredient item : items) {
+            if (item == null || item.name().isBlank() || item.name().length() > 255 || item.unit().length() > 255) {
+                throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Neveljaven naziv ali enota sestavine.");
+            }
+            BigDecimal q = item.quantity();
+            if (q != null && (q.signum() < 0 || q.stripTrailingZeros().scale() > 10 || q.precision() - q.scale() > 14)) {
+                throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Neveljavna količina sestavine.");
+            }
+        }
+        // Besedilni zapis uporabljata tudi iskanje in prikaz starejših receptov.
+        String text = items.stream().map(RecipeIngredient::asText).collect(Collectors.joining(", "));
+        if (text.length() > 4000) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Seznam sestavin je predolg.");
+        }
+        recipe.setIngredients(text);
+    }
+
     // CREATE
     @Operation(summary = "Doda nov recept")
     @PostMapping
@@ -95,6 +122,7 @@ public class RecipeController {
 
         // Preverimo hranilne vrednosti pred shranjevanjem
         validateNutrition(recipe);
+        prepareIngredients(recipe);
 
         return repository.save(recipe);
     }
@@ -181,6 +209,8 @@ public class RecipeController {
                 .map(existing -> {
                     requireOwner(existing, userId);
                     validateNutrition(updated);
+                    prepareIngredients(updated);
+                    existing.copyPortionsFrom(updated);
                     existing.setTitle(updated.getTitle());
                     existing.setDescription(updated.getDescription());
                     existing.setIngredients(updated.getIngredients());

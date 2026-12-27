@@ -5,6 +5,11 @@ import jakarta.persistence.*;
 import org.hibernate.annotations.Formula;
 
 import java.math.BigDecimal;
+import java.util.ArrayList;
+import java.util.List;
+import com.fasterxml.jackson.annotation.JsonSetter;
+import org.hibernate.annotations.Fetch;
+import org.hibernate.annotations.FetchMode;
 
 @Entity //klasa recipe je tabela u bazi
 public class Recipe {
@@ -23,6 +28,14 @@ public class Recipe {
 
     @Column(length = 4000)
     private String instructions;
+
+    private Integer baseServings;
+
+    @ElementCollection(fetch = FetchType.EAGER)
+    @CollectionTable(name = "recipe_ingredients", joinColumns = @JoinColumn(name = "recipe_id"))
+    @OrderColumn(name = "position_index")
+    @Fetch(FetchMode.SUBSELECT)
+    private List<RecipeIngredient> ingredientDetails = new ArrayList<>();
 
     private int preparationTimeMinutes;
 
@@ -55,6 +68,26 @@ public class Recipe {
     public long getRatingCount() { return ratingCount; }
 
     public Recipe() {}
+
+    public Integer getBaseServings() { return baseServings; }
+
+    // Decimalnega vnosa ne smemo tiho zaokrožiti na celo število.
+    @JsonSetter("baseServings")
+    public void readBaseServings(BigDecimal value) {
+        baseServings = value == null ? null : value.intValueExact();
+    }
+
+    public List<RecipeIngredient> getIngredientDetails() { return ingredientDetails; }
+
+    public void setIngredientDetails(List<RecipeIngredient> items) {
+        ingredientDetails.clear();
+        if (items != null) ingredientDetails.addAll(items);
+    }
+
+    public void copyPortionsFrom(Recipe source) {
+        baseServings = source.baseServings;
+        setIngredientDetails(source.ingredientDetails);
+    }
 
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }

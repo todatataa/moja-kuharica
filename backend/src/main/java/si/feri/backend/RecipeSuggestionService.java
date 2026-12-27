@@ -52,8 +52,11 @@ public class RecipeSuggestionService {
         return recipeRepository.findAll()
                 .stream()
                 .filter(recipe -> {
-                    Set<String> required =
-                            normalizeIngredients(recipe.getIngredients());
+                    // Pri strukturiranih receptih enote niso del naziva sestavine.
+                    String names = recipe.getIngredientDetails().isEmpty() ? recipe.getIngredients()
+                            : recipe.getIngredientDetails().stream()
+                                    .map(RecipeIngredient::name).collect(Collectors.joining(","));
+                    Set<String> required = normalizeIngredients(names);
 
                     return !required.isEmpty()
                             && available.containsAll(required);
